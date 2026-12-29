@@ -46,3 +46,8 @@ npm run build
 - Devicon 아이콘(기술 스택과 Notion): [원본](https://github.com/devicons/devicon/tree/master/icons), MIT License (`Devicon-MIT.txt`)
 - Zustand 아이콘: [원본](https://raw.githubusercontent.com/pmndrs/zustand/main/docs/favicon.ico), MIT License (`Zustand-MIT.txt`)
 - Pinia 아이콘: [원본](https://pinia.vuejs.org/logo.svg), MIT License (`Pinia-MIT.txt`)
+- [Vue Flow 로고](https://vueflow.dev/icon.svg) · `VueFlow-MIT.txt`
+- [TanStack Query 로고](https://github.com/TanStack/query/blob/main/media/emblem-light.svg) · `TanStackQuery-MIT.txt`
+- [Axios](https://github.com/devicons/devicon/blob/master/icons/axios/axios-plain.svg) 및 [Jetpack Compose](https://github.com/devicons/devicon/blob/master/icons/jetpackcompose/jetpackcompose-original.svg) 로고 · `Devicon-MIT.txt`
+- [Spring Boot](https://spring.io/img/projects/spring-boot.svg)와 [Spring Data JPA](https://spring.io/img/projects/spring-data.svg) 로고는 각 프로젝트의 공식 페이지에서 가져왔습니다.
+- [Java](https://github.com/devicons/devicon/blob/master/icons/java/java-original.svg), [Django REST Framework](https://github.com/devicons/devicon/blob/master/icons/djangorest/djangorest-original.svg), [PostgreSQL](https://github.com/devicons/devicon/blob/master/icons/postgresql/postgresql-original.svg), [SQLite](https://github.com/devicons/devicon/blob/master/icons/sqlite/sqlite-original.svg), [Docker](https://github.com/devicons/devicon/blob/master/icons/docker/docker-original.svg) 로고 · `Devicon-MIT.txt`
