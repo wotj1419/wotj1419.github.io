@@ -4,7 +4,7 @@ import { useProjectNavigation } from './hooks/useProjectNavigation'
 import { HomePage } from './pages/Home/HomePage'
 import { ProjectDetailPage } from './pages/ProjectDetail/ProjectDetailPage'
 import type { TechCategory } from './data/technologies'
-import { drawHybrid } from './animations/heroCanvas'
+import { drawHeroCanvas } from './animations/heroCanvas'
 import { usePortfolioMotion } from './animations/usePortfolioMotion'
 import './styles/global.css'
 import './pages/Home/styles/HomePage.css'
@@ -15,7 +15,7 @@ export default function App() {
   const { isMotionPaused, introSkipped, skipIntro, toggleMotion } = useMotionPreference()
   const [selectedTechCategory, setSelectedTechCategory] = useState<TechCategory>('전체')
   const pageRef = usePortfolioMotion({
-    draw: drawHybrid,
+    draw: drawHeroCanvas,
     duration: 1.9,
     still: isMotionPaused,
     active: !selectedProject,
