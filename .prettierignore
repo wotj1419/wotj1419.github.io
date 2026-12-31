@@ -1,0 +1,6 @@
+dist/
+coverage/
+src/motion/Blueprint.tsx
+src/motion/Preview.tsx
+src/motion/main.tsx
+src/motion/preview.css

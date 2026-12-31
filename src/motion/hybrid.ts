@@ -33,7 +33,7 @@ function browser(c: Pen, filled: boolean, t: number) {
   if (filled) {
     const green = c.createLinearGradient(-140, -86, 135, 74)
     green.addColorStop(0, '#004438')
-    green.addColorStop(.57, '#008568')
+    green.addColorStop(0.57, '#008568')
     green.addColorStop(1, '#52ddb4')
     frame(c, -139, -86, 278, 150, '#016c53', 12)
     c.save()
@@ -45,7 +45,7 @@ function browser(c: Pen, filled: boolean, t: number) {
     for (let i = 0; i < 23; i++) {
       c.beginPath()
       c.moveTo(6 + 3.6 * i, 73)
-      c.bezierCurveTo(108, -28 + i * 4, 43 + i * 6, -74, 151, -92 + i * 4 + sin(t + i * .14) * 15)
+      c.bezierCurveTo(108, -28 + i * 4, 43 + i * 6, -74, 151, -92 + i * 4 + sin(t + i * 0.14) * 15)
       c.stroke()
     }
     c.restore()
@@ -99,12 +99,12 @@ function surface(c: Pen, layer: number, fill: number, t: number) {
 
 export function drawHybrid(c: Pen, t: number, x: number, y: number, scroll: number, intro: number) {
   c.clearRect(0, 0, 720, 720)
-  const a = PI / 4 + x * .135 + .045 * sin(t * .59)
-  const pitch = .5 + y * .064
-  const trace = smooth(intro / .36)
+  const a = PI / 4 + x * 0.135 + 0.045 * sin(t * 0.59)
+  const pitch = 0.5 + y * 0.064
+  const trace = smooth(intro / 0.36)
   const gap = 106 + 5 * sin(t * 1.1) + y * 10 + scroll * 82
   const slide = x * 15 + scroll * 62
-  const fill = smooth((intro - .63) / .37) * (1 - smooth(scroll * 1.7))
+  const fill = smooth((intro - 0.63) / 0.37) * (1 - smooth(scroll * 1.7))
   const width = 1.12
   const edge = width * 157 * (cos(a) + sin(a))
   c.save()
@@ -112,14 +112,14 @@ export function drawHybrid(c: Pen, t: number, x: number, y: number, scroll: numb
   c.save()
   c.globalAlpha = trace
   c.translate(0, 239)
-  c.scale(1, .29)
+  c.scale(1, 0.29)
   const shade = c.createRadialGradient(0, 0, 4, 0, 0, 255)
   shade.addColorStop(0, '#03614666')
   shade.addColorStop(1, '#00855d00')
   c.fillStyle = shade
   c.fillRect(-264, -264, 528, 528)
   c.restore()
-  c.translate(x * 10, y * 8 + sin(t * .92) * 6)
+  c.translate(x * 10, y * 8 + sin(t * 0.92) * 6)
 
   // Projection lines connect corresponding vertices on all three planes.
   c.save()
@@ -136,7 +136,7 @@ export function drawHybrid(c: Pen, t: number, x: number, y: number, scroll: numb
 
   for (let layer = 0; layer < 3; layer++) {
     const k = layer - 1
-    const lock = smooth((intro - .14 - layer * .14) / .31)
+    const lock = smooth((intro - 0.14 - layer * 0.14) / 0.31)
     c.save()
     c.translate(k * slide, -k * gap)
     c.scale(width, 1)
@@ -157,7 +157,9 @@ export function drawHybrid(c: Pen, t: number, x: number, y: number, scroll: numb
       c.beginPath()
       c.rect(-280, 191 - lock * 376, 560, lock * 376)
       c.clip()
-      pane(c, layer, a, pitch, 43 * sin(t * .86 + layer) + x * 52, () => surface(c, layer, fill, t))
+      pane(c, layer, a, pitch, 43 * sin(t * 0.86 + layer) + x * 52, () =>
+        surface(c, layer, fill, t),
+      )
       c.restore()
     }
     c.restore()
@@ -183,9 +185,9 @@ export function drawHybrid(c: Pen, t: number, x: number, y: number, scroll: numb
   c.restore()
 
   c.save()
-  c.translate(89 + slide + 29 * sin(t * .9), -gap + 25 + 11 * cos(t * 1.4))
+  c.translate(89 + slide + 29 * sin(t * 0.9), -gap + 25 + 11 * cos(t * 1.4))
   c.globalAlpha = fill
-  c.rotate(-.25)
+  c.rotate(-0.25)
   c.fillStyle = '#064537'
   c.strokeStyle = '#fff'
   c.lineWidth = 3

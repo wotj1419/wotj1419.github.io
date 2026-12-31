@@ -36,11 +36,13 @@ describe('portfolio interactions', () => {
 
   function setupHero() {
     frame = undefined
-    vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
       frame = callback
       return 1
     })
-    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => { frame = undefined })
+    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {
+      frame = undefined
+    })
     render(<App />)
     const projects = document.getElementById('projects')!
     projects.style.scrollMarginTop = '-36px'
@@ -89,7 +91,9 @@ describe('portfolio interactions', () => {
       () => new DOMRect(0, 800 - window.scrollY, 1280, 1843),
     )
     Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 })
-    return (height: number) => { gridHeight = height }
+    return (height: number) => {
+      gridHeight = height
+    }
   }
 
   it('snaps through projects to Tech in both directions, then releases the wheel', () => {
@@ -302,7 +306,10 @@ describe('portfolio interactions', () => {
         fireEvent.touchStart(window, { touches: [{ clientX: 140, clientY: 600 }] })
         vi.advanceTimersByTime(ms)
         Object.defineProperty(window, 'scrollY', { value: end })
-        fireEvent.touchEnd(window, { touches: [], changedTouches: [{ clientX: 140, clientY: 600 - dy }] })
+        fireEvent.touchEnd(window, {
+          touches: [],
+          changedTouches: [{ clientX: 140, clientY: 600 - dy }],
+        })
         fireEvent.scroll(window)
         vi.advanceTimersByTime(180)
       }
@@ -374,7 +381,9 @@ describe('portfolio interactions', () => {
     expect(home.querySelector('svg')).toBeNull()
     expect(screen.getByText('안녕하세요. 저는', { exact: false })).toBeVisible()
     expect(screen.getByRole('heading', { name: '박재서입니다.' })).toBeVisible()
-    expect(screen.getByText(/영상 편집기, 근무 관리 서비스, 온라인 시험 감독 화면을 만들었습니다/)).toHaveTextContent('사용자가 현재 단계와 다음 행동을 한눈에 알 수 있도록 화면을 설계합니다.')
+    expect(
+      screen.getByText(/영상 편집기, 근무 관리 서비스, 온라인 시험 감독 화면을 만들었습니다/),
+    ).toHaveTextContent('사용자가 현재 단계와 다음 행동을 한눈에 알 수 있도록 화면을 설계합니다.')
   })
 
   it('shows the glass illustration without preview controls and allows pausing the motion', () => {
@@ -402,7 +411,10 @@ describe('portfolio interactions', () => {
 
   it('starts with a static hero for visitors who prefer reduced motion', () => {
     const preference = { matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }
-    vi.stubGlobal('matchMedia', vi.fn(() => preference))
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => preference),
+    )
     try {
       const { unmount } = render(<App />)
       expect(screen.getByRole('button', { name: '모션 켜기' })).toBeVisible()
@@ -419,7 +431,9 @@ describe('portfolio interactions', () => {
 
     expect(screen.getByText('노드 기반 AI 영상 제작 플랫폼')).toBeVisible()
     expect(screen.getByText('수상 내역 · SSAFY 공통 프로젝트 최우수상')).toBeVisible()
-    expect(screen.queryByText('노드 기반 AI 영상 제작 플랫폼 · SSAFY 공통 프로젝트 최우수상')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('노드 기반 AI 영상 제작 플랫폼 · SSAFY 공통 프로젝트 최우수상'),
+    ).not.toBeInTheDocument()
   })
 
   it('shows the purpose of each technology and filters by category', () => {
@@ -439,7 +453,14 @@ describe('portfolio interactions', () => {
     const stack = within(screen.getByRole('region', { name: '기술 스택과 도구' }))
     const select = (name: string) => fireEvent.click(stack.getByRole('button', { name }))
     select('Backend')
-    const backend = ['Django', 'Django REST Framework', 'Spring Boot', 'Spring Data JPA', 'PostgreSQL', 'SQLite']
+    const backend = [
+      'Django',
+      'Django REST Framework',
+      'Spring Boot',
+      'Spring Data JPA',
+      'PostgreSQL',
+      'SQLite',
+    ]
     expect(stack.getAllByRole('listitem')).toHaveLength(backend.length)
     for (const name of backend) expect(stack.getByText(name)).toBeVisible()
     select('Tools')
@@ -457,13 +478,19 @@ describe('portfolio interactions', () => {
     render(<App />)
     expect(screen.getByRole('link', { name: '프로젝트 보기' })).toHaveAttribute('href', '#projects')
     const list = within(screen.getByRole('region', { name: '주요 프로젝트' }))
-    expect(list.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual(['ITDA', '알맹이', 'ANVI'])
+    expect(list.getAllByRole('heading', { level: 3 }).map((el) => el.textContent)).toEqual([
+      'ITDA',
+      '알맹이',
+      'ANVI',
+    ])
     for (const img of list.getAllByAltText(/프로젝트 미리보기/)) {
       expect(img).toHaveAttribute('loading', 'lazy')
       expect(img).toHaveAttribute('src', expect.stringMatching(/\.webp$/))
     }
     expect(list.getByText(/초기 전송량 약 91.8% 감소/)).toBeVisible()
-    expect(screen.getByText('조선대학교 전자공학부(전자공학전공)').closest('article')).toHaveTextContent('2023.03 - 2025.02')
+    expect(
+      screen.getByText('조선대학교 전자공학부(전자공학전공)').closest('article'),
+    ).toHaveTextContent('2023.03 - 2025.02')
   })
 
   it('opens a shared project URL and returns to projects without leaving the site', () => {
@@ -490,7 +517,9 @@ describe('portfolio interactions', () => {
     expect(location.hash).toBe('#projects/itda')
     expect(screen.getByRole('dialog', { name: 'ITDA 프로젝트 상세' })).toBeVisible()
     history.back()
-    await waitFor(() => expect(screen.getByRole('button', { name: 'ITDA 상세 보기 →' })).toHaveFocus())
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'ITDA 상세 보기 →' })).toHaveFocus(),
+    )
     expect(screen.getByRole('button', { name: 'Backend', pressed: true })).toBeVisible()
   })
 
@@ -524,7 +553,9 @@ describe('portfolio interactions', () => {
     for (const title of ['기술 스택', '트러블슈팅', '회고']) {
       expect(screen.getByRole('heading', { name: new RegExp(title) })).toBeVisible()
     }
-    expect(screen.getByRole('heading', { name: '응시자 앱에서 시험을 준비하는 과정' })).toBeVisible()
+    expect(
+      screen.getByRole('heading', { name: '응시자 앱에서 시험을 준비하는 과정' }),
+    ).toBeVisible()
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' })
 
     fireEvent.click(screen.getByRole('button', { name: '프로젝트 상세 닫기' }))
@@ -554,7 +585,9 @@ describe('portfolio interactions', () => {
     fireEvent.click(screen.getAllByRole('button', { name: '프로젝트 자세히 보기 →' })[2])
 
     const dialog = screen.getByRole('dialog')
-    expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: '프로젝트 상세 닫기' }))
+    expect(document.activeElement).toBe(
+      within(dialog).getByRole('button', { name: '프로젝트 상세 닫기' }),
+    )
   })
 
   it('closes the project dialog with Escape and returns focus to its trigger', async () => {
@@ -607,7 +640,7 @@ describe('portfolio interactions', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: '알맹이 프로젝트 미리보기 열기' }))
     const video = screen.getByLabelText('점주와 직원의 대타 경매 시연')
-    video.addEventListener('keydown', event => event.stopPropagation())
+    video.addEventListener('keydown', (event) => event.stopPropagation())
     Object.defineProperty(document, 'fullscreenElement', { configurable: true, value: video })
     try {
       fireEvent.keyDown(video, { key: 'Escape' })
@@ -636,7 +669,9 @@ describe('portfolio interactions', () => {
     const shortcut = within(dialog).getByRole('button', { name: '중복 저장 방지 과정' })
     expect(shortcut).toHaveFocus()
     await user.tab()
-    expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: '감독관 시험 생성 크게 보기' }))
+    expect(document.activeElement).toBe(
+      within(dialog).getByRole('button', { name: '감독관 시험 생성 크게 보기' }),
+    )
 
     await user.tab({ shift: true })
     expect(shortcut).toHaveFocus()
@@ -646,7 +681,9 @@ describe('portfolio interactions', () => {
     await user.tab({ shift: true })
     expect(document.activeElement).toBe(closeButton)
     await user.tab({ shift: true })
-    expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: '프로젝트 목록으로' }))
+    expect(document.activeElement).toBe(
+      within(dialog).getByRole('button', { name: '프로젝트 목록으로' }),
+    )
     await user.tab()
     expect(document.activeElement).toBe(closeButton)
   })
@@ -670,9 +707,14 @@ describe('portfolio interactions', () => {
 
     expect(detail.getByText(/감독관 프로필.*시험 생성 API/)).toBeVisible()
     expect(detail.getByText(/블루투스 연결 권한.*요청.*다시 점검/)).toBeVisible()
-    expect(detail.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent('감독관 웹에서 시험 만들기')
+    expect(detail.getAllByRole('heading', { level: 3 })[0]).toHaveTextContent(
+      '감독관 웹에서 시험 만들기',
+    )
     expect(detail.getByText(/‘자세교정 완료’ 배너/)).toBeVisible()
-    expect(detail.getByRole('link', { name: '시험 생성 요청 코드 보기' })).toHaveAttribute('href', expect.stringContaining('CreateExamPage.tsx'))
+    expect(detail.getByRole('link', { name: '시험 생성 요청 코드 보기' })).toHaveAttribute(
+      'href',
+      expect.stringContaining('CreateExamPage.tsx'),
+    )
     expect(detail.getByText(/isSaving/)).toBeVisible()
     expect(detail.getByText(/1초 뒤.*completeOnce/)).toBeVisible()
     expect(detail.queryByText(/38개 API|SSE client|실시간 상태 연동/)).not.toBeInTheDocument()
@@ -701,9 +743,21 @@ describe('portfolio interactions', () => {
   it('presents ANVI app and web captures with two on-demand recordings', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'ANVI 프로젝트 미리보기 열기' }))
-    for (const title of ['기기 상태 점검', '본인 확인', '주변 환경 검토', '감독관 시험 생성', '보조 카메라 배치 안내']) {
-      expect(screen.getByRole('button', { name: title + ' 크게 보기' })).toHaveAttribute('aria-haspopup', 'dialog')
-      expect(screen.getByAltText(title + ' 화면')).toHaveAttribute('src', expect.stringMatching(/^\/assets\/anvi\//))
+    for (const title of [
+      '기기 상태 점검',
+      '본인 확인',
+      '주변 환경 검토',
+      '감독관 시험 생성',
+      '보조 카메라 배치 안내',
+    ]) {
+      expect(screen.getByRole('button', { name: title + ' 크게 보기' })).toHaveAttribute(
+        'aria-haspopup',
+        'dialog',
+      )
+      expect(screen.getByAltText(title + ' 화면')).toHaveAttribute(
+        'src',
+        expect.stringMatching(/^\/assets\/anvi\//),
+      )
     }
     for (const label of ['360° 주변 환경 촬영 시연', '카메라 위치 조정과 완료 표시']) {
       const video = screen.getByLabelText(label)
@@ -751,7 +805,10 @@ describe('portfolio interactions', () => {
       const button = steps.getByRole('button', { name: new RegExp(label) })
       fireEvent.click(button)
       expect(steps.getAllByRole('button', { pressed: true })).toEqual([button])
-      expect(screen.getByAltText(label + ' 화면')).toHaveAttribute('src', '/assets/almang/' + image + '.png')
+      expect(screen.getByAltText(label + ' 화면')).toHaveAttribute(
+        'src',
+        '/assets/almang/' + image + '.png',
+      )
       expect(screen.getByText(caption, { exact: false })).toBeVisible()
     }
     expect(screen.getByAltText('직원 관리')).toBeInTheDocument()
@@ -763,32 +820,35 @@ describe('portfolio interactions', () => {
     ['ITDA', 'itda', '씬 편집기 둘러보기', ['editor.png']],
     ['알맹이', 'almang', '대타 경매 둘러보기', ['auction.png']],
     ['ANVI', 'anvi', '시험 생성과 응시 준비 둘러보기', ['exam.webp', 'device.webp']],
-  ] as const)('connects the %s cover to its implementation and respects the motion setting', (title, id, action, images) => {
-    const scroll = vi.fn()
-    render(<App />)
-    fireEvent.click(screen.getByRole('button', { name: '모션 끄기' }))
-    fireEvent.click(screen.getByRole('button', { name: title + ' 프로젝트 미리보기 열기' }))
+  ] as const)(
+    'connects the %s cover to its implementation and respects the motion setting',
+    (title, id, action, images) => {
+      const scroll = vi.fn()
+      render(<App />)
+      fireEvent.click(screen.getByRole('button', { name: '모션 끄기' }))
+      fireEvent.click(screen.getByRole('button', { name: title + ' 프로젝트 미리보기 열기' }))
 
-    const dialog = screen.getByRole('dialog', { name: title + ' 프로젝트 상세' })
-    const tour = within(dialog).getAllByRole('heading', { level: 3 })[0].closest('section')!
-    const cover = within(dialog).getByRole('button', { name: action })
-    expect(dialog).not.toHaveAttribute('data-motion', 'on')
-    expect(cover).toHaveAttribute('aria-controls', tour.id)
-    expect(Array.from(cover.querySelectorAll('img'), img => img.getAttribute('src'))).toEqual(
-      images.map(file => '/assets/' + id + '/' + file),
-    )
-    tour.scrollIntoView = scroll
-    fireEvent.click(cover)
-    expect(tour).toHaveFocus()
-    expect(scroll).toHaveBeenCalledWith({ behavior: 'instant', block: 'start' })
-    const shortcut = dialog.querySelector<HTMLButtonElement>('.case-jump')!
-    const story = document.getElementById(shortcut.getAttribute('aria-controls')!)!
-    story.scrollIntoView = scroll
-    fireEvent.click(shortcut)
-    expect(story).toHaveFocus()
-    expect(scroll).toHaveBeenCalledTimes(2)
-    expect(location.hash).toBe('#projects/' + id)
-  })
+      const dialog = screen.getByRole('dialog', { name: title + ' 프로젝트 상세' })
+      const tour = within(dialog).getAllByRole('heading', { level: 3 })[0].closest('section')!
+      const cover = within(dialog).getByRole('button', { name: action })
+      expect(dialog).not.toHaveAttribute('data-motion', 'on')
+      expect(cover).toHaveAttribute('aria-controls', tour.id)
+      expect(Array.from(cover.querySelectorAll('img'), (img) => img.getAttribute('src'))).toEqual(
+        images.map((file) => '/assets/' + id + '/' + file),
+      )
+      tour.scrollIntoView = scroll
+      fireEvent.click(cover)
+      expect(tour).toHaveFocus()
+      expect(scroll).toHaveBeenCalledWith({ behavior: 'instant', block: 'start' })
+      const shortcut = dialog.querySelector<HTMLButtonElement>('.case-jump')!
+      const story = document.getElementById(shortcut.getAttribute('aria-controls')!)!
+      story.scrollIntoView = scroll
+      fireEvent.click(shortcut)
+      expect(story).toHaveFocus()
+      expect(scroll).toHaveBeenCalledTimes(2)
+      expect(location.hash).toBe('#projects/' + id)
+    },
+  )
 
   it('distinguishes ITDA editor work from the later landing page measurements', () => {
     render(<App />)
@@ -802,11 +862,18 @@ describe('portfolio interactions', () => {
     expect(screen.queryByText(/영상 1에|영상 2를|나란히 비교/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: '타임라인' }))
     expect(screen.getByText(/Enter·Space/)).toBeVisible()
-    expect(screen.getByRole('button', { name: '타임라인 위치' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: '타임라인 위치' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
     expect(screen.queryByText('실시간 협업 UI')).not.toBeInTheDocument()
     expect(screen.getByText(/2026년 7월.*개인/)).toBeVisible()
-    expect(screen.getByText('약 91.8% 감소').closest('figure')).toHaveTextContent(/8\.48 MiB.*0\.70 MiB/)
-    expect(screen.getByText('1.65초 단축').closest('figure')).toHaveTextContent(/FCP.*4\.87초.*3\.22초/)
+    expect(screen.getByText('약 91.8% 감소').closest('figure')).toHaveTextContent(
+      /8\.48 MiB.*0\.70 MiB/,
+    )
+    expect(screen.getByText('1.65초 단축').closest('figure')).toHaveTextContent(
+      /FCP.*4\.87초.*3\.22초/,
+    )
   })
 
   it('shows the ITDA demo on demand and switches between real clip screenshots', () => {
@@ -816,15 +883,27 @@ describe('portfolio interactions', () => {
     expect(demo).toHaveAttribute('controls')
     expect(demo).not.toHaveAttribute('autoplay')
     expect(demo).toHaveAttribute('preload', 'none')
-    expect(screen.getByAltText('기존 클립 화면')).toHaveAttribute('src', '/assets/itda/original.webp')
-    expect(screen.getByRole('button', { name: '기존 클립' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByAltText('기존 클립 화면')).toHaveAttribute(
+      'src',
+      '/assets/itda/original.webp',
+    )
+    expect(screen.getByRole('button', { name: '기존 클립' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
     expect(screen.getAllByText('영상 1')).toHaveLength(2)
     fireEvent.click(screen.getByRole('button', { name: '후보 미리보기' }))
     expect(screen.getByText('영상 1')).toBeVisible()
     expect(screen.getByText('영상 2')).toBeVisible()
-    expect(screen.getByAltText('후보 미리보기 화면')).toHaveAttribute('src', '/assets/itda/preview.webp')
+    expect(screen.getByAltText('후보 미리보기 화면')).toHaveAttribute(
+      'src',
+      '/assets/itda/preview.webp',
+    )
     fireEvent.click(screen.getByRole('button', { name: '클립 교체' }))
-    expect(screen.getByAltText('클립 교체 화면')).toHaveAttribute('src', '/assets/itda/confirmed.webp')
+    expect(screen.getByAltText('클립 교체 화면')).toHaveAttribute(
+      'src',
+      '/assets/itda/confirmed.webp',
+    )
     expect(screen.getAllByText('영상 2')).toHaveLength(2)
     expect(screen.getByText(/두 번째 영상에 별표/)).toBeVisible()
   })
@@ -836,7 +915,9 @@ describe('portfolio interactions', () => {
     ['알맹이', '가입 승인 대기'],
     ['알맹이', '근무 미배정'],
   ])('keeps %s open when closing a zoomed image', (project, title) => {
-    const showModal = vi.fn(function (this: HTMLDialogElement) { this.open = true })
+    const showModal = vi.fn(function (this: HTMLDialogElement) {
+      this.open = true
+    })
     const original = HTMLDialogElement.prototype.showModal
     HTMLDialogElement.prototype.showModal = showModal
     try {
@@ -883,12 +964,15 @@ describe('portfolio interactions', () => {
     ['알맹이', 'TanStack Query', 'tanstack-query'],
     ['알맹이', 'Axios', 'axios'],
     ['ANVI', 'Jetpack Compose', 'jetpack-compose'],
-  ])('uses the same logo for %s technology %s on the main and detail pages', (project, tech, asset) => {
-    render(<App />)
-    const path = '/assets/icons/' + asset + '.svg'
-    const stack = within(screen.getByRole('region', { name: '기술 스택과 도구' }))
-    expect(stack.getByText(tech).closest('li')?.querySelector('img')).toHaveAttribute('src', path)
-    fireEvent.click(screen.getByRole('button', { name: project + ' 프로젝트 미리보기 열기' }))
-    expect(screen.getByAltText(tech)).toHaveAttribute('src', path)
-  })
+  ])(
+    'uses the same logo for %s technology %s on the main and detail pages',
+    (project, tech, asset) => {
+      render(<App />)
+      const path = '/assets/icons/' + asset + '.svg'
+      const stack = within(screen.getByRole('region', { name: '기술 스택과 도구' }))
+      expect(stack.getByText(tech).closest('li')?.querySelector('img')).toHaveAttribute('src', path)
+      fireEvent.click(screen.getByRole('button', { name: project + ' 프로젝트 미리보기 열기' }))
+      expect(screen.getByAltText(tech)).toHaveAttribute('src', path)
+    },
+  )
 })

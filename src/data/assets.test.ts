@@ -5,7 +5,9 @@ import { technologies } from './portfolio'
 describe('local asset paths', () => {
   it('uses local files for every technology icon', () => {
     expect(technologies).not.toHaveLength(0)
-    expect(technologies.every((technology) => technology.icon.startsWith('/assets/icons/'))).toBe(true)
+    expect(technologies.every((technology) => technology.icon.startsWith('/assets/icons/'))).toBe(
+      true,
+    )
   })
 
   it('provides local icons for each project technology', () => {

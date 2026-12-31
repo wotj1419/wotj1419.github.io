@@ -1,44 +1,115 @@
-.home-intro .copy { min-width: 0; }
-.home-intro .links a { white-space: nowrap; }
-.home-intro .links .toggle-motion { flex-shrink: 0; }
-.home-intro:not(.skip) .greeting { animation: enter .7s var(--curve) backwards; }
-.home-intro:not(.skip) h1 .suffix { animation-delay: .29s; }
+.home-intro .copy {
+  min-width: 0;
+}
+.home-intro .links a {
+  white-space: nowrap;
+}
+.home-intro .links .toggle-motion {
+  flex-shrink: 0;
+}
+.home-intro:not(.skip) .greeting {
+  animation: enter 0.7s var(--curve) backwards;
+}
+.home-intro:not(.skip) h1 .suffix {
+  animation-delay: 0.29s;
+}
 .home-intro .greeting {
   margin-top: clamp(16px, 1.8vw, 28px);
   font-size: clamp(1.1rem, 1.6vw, 1.45rem);
   line-height: 1.5;
   font-weight: 560;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
 }
-.home-intro .greeting strong { display: inline-block; color: var(--accent); font-weight: 760; animation: print .5s ease-out; }
-.home-intro .suffix { font-size: .36em; font-weight: 650; letter-spacing: -.06em; margin-left: .2em; }
-.home-intro h1 b { font-size: .56em; }
-.portfolio .home-intro h1 { font-size: clamp(70px, 8vw, 116px); margin-block: 13px; white-space: nowrap; }
-.portfolio .home-intro .copy p { margin-top: clamp(18px, 2vw, 32px); font-size: clamp(.98rem, 1.22vw, 1.13rem); text-wrap: balance; }
+.home-intro .greeting strong {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 760;
+  animation: print 0.5s ease-out;
+}
+.home-intro .suffix {
+  font-size: 0.36em;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  margin-left: 0.2em;
+}
+.home-intro h1 b {
+  font-size: 0.56em;
+}
+.portfolio .home-intro h1 {
+  font-size: clamp(70px, 8vw, 116px);
+  margin-block: 13px;
+  white-space: nowrap;
+}
+.portfolio .home-intro .copy p {
+  margin-top: clamp(18px, 2vw, 32px);
+  font-size: clamp(0.98rem, 1.22vw, 1.13rem);
+  text-wrap: balance;
+}
 .home-intro .toggle-motion {
-  display: grid; place-items: center; width: 38px; height: 38px;
-  border-radius: 50%; color: var(--dark); background: #ffffff80; border: 1px solid #00745840;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--dark);
+  background: #ffffff80;
+  border: 1px solid #00745840;
 }
-.home-intro .toggle-motion:hover { background: #fff; border-color: var(--accent); }
+.home-intro .toggle-motion:hover {
+  background: #fff;
+  border-color: var(--accent);
+}
 @media (max-width: 780px) {
-  .portfolio .home-intro h1 { font-size: clamp(50px, 12vw, 74px); }
-  .portfolio .home-intro .copy p { font-size: .94rem; line-height: 1.55; }
-  .portfolio .home-intro .greeting { font-size: 1rem; margin-top: 12px; }
-  .portfolio .home-intro .art { width: min(82vw, 39svh, 390px); }
-  .portfolio .home-intro { padding-block: 62px 34px; }
+  .portfolio .home-intro h1 {
+    font-size: clamp(50px, 12vw, 74px);
+  }
+  .portfolio .home-intro .copy p {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .portfolio .home-intro .greeting {
+    font-size: 1rem;
+    margin-top: 12px;
+  }
+  .portfolio .home-intro .art {
+    width: min(82vw, 39svh, 390px);
+  }
+  .portfolio .home-intro {
+    padding-block: 62px 34px;
+  }
 }
 @media (min-width: 600px) and (max-width: 780px) and (max-height: 705px) {
-  .portfolio .home-intro h1 { font-size: 9vw; }
-  .portfolio .home-intro .links { gap: clamp(10px, calc(16vw - 86px), 23px); }
-  .home-intro .links .primary { padding-inline: 12px; gap: 6px; }
-  .portfolio .home-intro .art { width: 114%; }
+  .portfolio .home-intro h1 {
+    font-size: 9vw;
+  }
+  .portfolio .home-intro .links {
+    gap: clamp(10px, calc(16vw - 86px), 23px);
+  }
+  .home-intro .links .primary {
+    padding-inline: 12px;
+    gap: 6px;
+  }
+  .portfolio .home-intro .art {
+    width: 114%;
+  }
 }
 @media (max-width: 599px) and (max-height: 740px) {
-  .portfolio .home-intro .art { width: min(70vw, 32svh); }
-  .portfolio .home-intro .copy p { font-size: .86rem; margin-top: 14px; }
-  .portfolio .home-intro .links { gap: 16px; }
+  .portfolio .home-intro .art {
+    width: min(70vw, 32svh);
+  }
+  .portfolio .home-intro .copy p {
+    font-size: 0.86rem;
+    margin-top: 14px;
+  }
+  .portfolio .home-intro .links {
+    gap: 16px;
+  }
 }
 @media (max-width: 355px) {
-  .portfolio .home-intro .links { gap: 12px; }
-  .home-intro .links .primary { padding-inline: 14px; }
+  .portfolio .home-intro .links {
+    gap: 12px;
+  }
+  .home-intro .links .primary {
+    padding-inline: 14px;
+  }
 }

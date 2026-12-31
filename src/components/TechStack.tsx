@@ -3,7 +3,9 @@ import { techCategories, technologies, type TechCategory } from '../data/portfol
 type TechStackProps = { selected: TechCategory; onSelect: (category: TechCategory) => void }
 
 export function TechStack({ selected, onSelect }: TechStackProps) {
-  const visible = technologies.filter(tech => selected === '전체' || selected === tech.category)
+  const filteredTechnologies = technologies.filter(
+    (tech) => selected === '전체' || selected === tech.category,
+  )
 
   return (
     <section id="tech" className="tech" aria-labelledby="tech-title">
@@ -12,14 +14,18 @@ export function TechStack({ selected, onSelect }: TechStackProps) {
         <h2 id="tech-title">기술 스택과 도구</h2>
       </div>
       <div className="tabs" role="group" aria-label="기술 분류">
-        {techCategories.map(category =>
-          <button key={category} aria-pressed={selected === category} onClick={() => onSelect(category)}>
+        {techCategories.map((category) => (
+          <button
+            key={category}
+            aria-pressed={selected === category}
+            onClick={() => onSelect(category)}
+          >
             {category}
           </button>
-        )}
+        ))}
       </div>
       <ul className="tech-grid">
-        {visible.map(({ name, icon, usage }) => (
+        {filteredTechnologies.map(({ name, icon, usage }) => (
           <li key={selected + name}>
             <span className="tech-item" aria-hidden="true">
               <img src={icon} alt="" loading="lazy" />
