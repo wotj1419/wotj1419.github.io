@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import type { Project } from '../../../data/portfolio'
+import { anviProject as project, caseStudies, techReasons } from '../../../data/projects/anvi'
 import { CodeLink, StateFlow, ProjectHeading, Screenshot } from '../components/ProjectSections'
 import './anvi.css'
 
@@ -106,9 +106,9 @@ function SaveRequestDemo() {
   )
 }
 
-export function AnviDetail({ project }: { project: Project }) {
-  const [permission, saving, transition] = project.troubleshootings
-  const [compose, camera, web] = project.techReasons
+export function AnviDetail() {
+  const { permission, saving, transition } = caseStudies
+  const { compose, camera, web } = techReasons
 
   return (
     <>

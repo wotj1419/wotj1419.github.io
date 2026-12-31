@@ -1,5 +1,6 @@
 import { Trophy } from 'lucide-react'
-import type { SelectProject } from './ProjectList'
+import type { SelectProject } from '../../types/project'
+import { itdaProject } from '../../data/projects/itda'
 
 export function Awards({ onSelect }: { onSelect: SelectProject }) {
   return (
@@ -16,10 +17,11 @@ export function Awards({ onSelect }: { onSelect: SelectProject }) {
           </h3>
           <p>
             <b>2026.02</b>
-            <span>|</span>ITDA · 노드 기반 AI 영상 제작 플랫폼
+            <span>|</span>
+            {itdaProject.title} · {itdaProject.subtitle}
           </p>
         </div>
-        <button id="itda-award" onClick={(event) => onSelect('itda', event.currentTarget)}>
+        <button id="itda-award" onClick={(event) => onSelect(itdaProject.id, event.currentTarget)}>
           ITDA 상세 보기 →
         </button>
       </div>

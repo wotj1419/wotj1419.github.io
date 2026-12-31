@@ -1,7 +1,7 @@
-import { projectTechIconPaths } from '../../data/assets'
-import { projects } from '../../data/portfolio'
+import { technologyIcons } from '../../data/assets'
+import { projects } from '../../data/projects'
 
-export type SelectProject = (projectId: string, trigger: HTMLButtonElement) => void
+import type { SelectProject } from '../../types/project'
 
 export function ProjectList({ onSelect }: { onSelect: SelectProject }) {
   return (
@@ -56,10 +56,10 @@ export function ProjectList({ onSelect }: { onSelect: SelectProject }) {
                 </p>
               )}
               <div className="project-tech-icons">
-                {project.tech.map((tech) => (
+                {project.technologies.map((tech) => (
                   <img
                     key={tech}
-                    src={projectTechIconPaths[tech as keyof typeof projectTechIconPaths]}
+                    src={technologyIcons[tech]}
                     alt={tech}
                     title={tech}
                     loading="lazy"

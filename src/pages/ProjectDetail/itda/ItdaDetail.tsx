@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import type { Project } from '../../../data/portfolio'
+import {
+  itdaProject as project,
+  caseStudies,
+  techReasons,
+  timelineSelection,
+} from '../../../data/projects/itda'
 import { CodeLink, StateFlow, ProjectHeading, Screenshot } from '../components/ProjectSections'
 import './itda.css'
 
@@ -12,13 +17,13 @@ const areas = [
   { label: '타임라인', x: 41, y: 94, centerX: 27 },
 ]
 
-function EditorTour({ project }: { project: Project }) {
+function EditorTour() {
   const [activeAreaIndex, setActiveAreaIndex] = useState(0)
   const captions = [
-    project.techReasons[0].reason,
+    techReasons.vueFlow.reason,
     '오른쪽 패널에서 이미지의 스타일과 시간대, 분위기를 고릅니다. 영상 노드를 선택하면 카메라 움직임과 영상 길이를 설정할 수 있습니다.',
     '같은 샷에서 만든 후보를 각각의 노드에 표시합니다. 초록색 테두리와 별표로 타임라인에 넣은 영상을 구분합니다.',
-    project.features[2],
+    timelineSelection,
   ]
   return (
     <section
@@ -176,11 +181,11 @@ function Metric({
   )
 }
 
-export function ItdaDetail({ project }: { project: Project }) {
-  const [generation, timeline, landing] = project.troubleshootings
+export function ItdaDetail() {
+  const { generation, timeline, landing } = caseStudies
   return (
     <>
-      <EditorTour project={project} />
+      <EditorTour />
       <ProjectHeading title="트러블슈팅" />
       <section className="project-story">
         <h3>어떤 영상이 아직 생성 중일까?</h3>
@@ -218,7 +223,7 @@ export function ItdaDetail({ project }: { project: Project }) {
           </div>
         </div>
         <p className="project-solution">
-          {generation.solution} {project.techReasons[1].name}로 {project.techReasons[1].reason}
+          {generation.solution} {techReasons.typeScript.name}로 {techReasons.typeScript.reason}
         </p>
       </section>
       <section
@@ -231,7 +236,7 @@ export function ItdaDetail({ project }: { project: Project }) {
         <p>{timeline.problem}</p>
         <ClipComparison />
         <p className="project-solution">
-          {project.techReasons[2].reason} {timeline.solution}
+          {techReasons.pinia.reason} {timeline.solution}
         </p>
         <CodeLink
           href="https://github.com/wotj1419/ITDA/blob/develop/itda-frontend/src/components/scene-editor/nodes/VideoNode.vue#L184-L264"

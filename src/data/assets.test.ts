@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { localTechnologyIconPaths, projectTechIconPaths } from './assets'
-import { technologies } from './portfolio'
+import { technologyIcons } from './assets'
+import { technologies } from './technologies'
 
 describe('local asset paths', () => {
   it('uses local files for every technology icon', () => {
@@ -11,9 +11,9 @@ describe('local asset paths', () => {
   })
 
   it('provides local icons for each project technology', () => {
-    expect(projectTechIconPaths.Vite).toBe('/assets/icons/vite.svg')
-    expect(projectTechIconPaths.Zustand).toBe('/assets/icons/zustand.ico')
-    expect(projectTechIconPaths.Pinia).toBe('/assets/icons/pinia.svg')
-    expect(localTechnologyIconPaths.Notion).toBe('/assets/icons/notion.svg')
+    expect(technologyIcons.Vite).toBe('/assets/icons/vite.svg')
+    expect(technologyIcons.Zustand).toBe('/assets/icons/zustand.ico')
+    expect(technologyIcons.Pinia).toBe('/assets/icons/pinia.svg')
+    expect(technologyIcons.Notion).toBe('/assets/icons/notion.svg')
   })
 })

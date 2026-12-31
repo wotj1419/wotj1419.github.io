@@ -10,11 +10,21 @@ import {
 } from 'lucide-react'
 import { ProjectHeading, ProjectStack } from './components/ProjectSections'
 import { AnviDetail } from './anvi/AnviDetail'
-import type { Project } from '../../data/portfolio'
+import type { Project, ProjectId, DetailTechnology } from '../../types/project'
 import { ItdaDetail } from './itda/ItdaDetail'
 import { AlmangDetail } from './almang/AlmangDetail'
 import './ProjectDetailPage.css'
 
+type DetailConfig = {
+  Detail: React.ComponentType
+  tech: DetailTechnology[]
+  image: string
+  width: number
+  height: number
+  toolbar: string
+  action: string
+  shortcut: string
+}
 const projectDetailConfig = {
   itda: {
     Detail: ItdaDetail,
@@ -46,9 +56,9 @@ const projectDetailConfig = {
     action: '시험 생성과 응시 준비 둘러보기',
     shortcut: '중복 저장 방지 과정',
   },
-}
+} satisfies Record<ProjectId, DetailConfig>
 
-function ProjectCover({ id, still }: { id: keyof typeof projectDetailConfig; still: boolean }) {
+function ProjectCover({ id, still }: { id: ProjectId; still: boolean }) {
   const view = projectDetailConfig[id]
   const target = id + '-tour'
   const story = id + '-case'
@@ -172,7 +182,7 @@ export function ProjectDetailPage({ project, onClose, onList, still }: ProjectDe
     }
   }, [onClose])
 
-  const id = project.id as keyof typeof projectDetailConfig
+  const id = project.id
   const { Detail, tech } = projectDetailConfig[id]
   return (
     <div
@@ -227,7 +237,7 @@ export function ProjectDetailPage({ project, onClose, onList, still }: ProjectDe
         </header>
         <ProjectStack project={project} additional={tech} />
         <ProjectHeading title="주요 구현" />
-        <Detail project={project} />
+        <Detail />
         <footer>
           <button className="project-return" onClick={onList}>
             <ArrowLeft size={16} />

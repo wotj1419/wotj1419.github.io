@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, CalendarDays, Hourglass } from 'lucide-react'
-import type { Project } from '../../../data/portfolio'
+import { almangProject as project, caseStudies, techReasons } from '../../../data/projects/almang'
 import { CodeLink, StateFlow, ProjectHeading, Screenshot } from '../components/ProjectSections'
 import './almang.css'
 
@@ -82,9 +82,9 @@ function BidSimulator() {
   )
 }
 
-export function AlmangDetail({ project }: { project: Project }) {
-  const [wage, login, approval] = project.troubleshootings
-  const [react, zustand, query, axios] = project.techReasons
+export function AlmangDetail() {
+  const { wage, login, approval } = caseStudies
+  const { react, zustand, query, axios } = techReasons
   return (
     <>
       <section id="almang-tour" tabIndex={-1} className="project-tour alm-auction">

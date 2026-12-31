@@ -1,4 +1,4 @@
-export const localTechnologyIconPaths = {
+export const technologyIcons = {
   React: '/assets/icons/react.svg',
   'Vue 3': '/assets/icons/vue.svg',
   TypeScript: '/assets/icons/typescript.svg',
@@ -32,9 +32,4 @@ export const localTechnologyIconPaths = {
   Notion: '/assets/icons/notion.svg',
 } as const
 
-export const projectTechIconPaths = {
-  ...localTechnologyIconPaths,
-  ReactJS: localTechnologyIconPaths.React,
-  VueJS: localTechnologyIconPaths['Vue 3'],
-  TailwindCSS: localTechnologyIconPaths['Tailwind CSS'],
-} as const
+export type TechnologyName = keyof typeof technologyIcons

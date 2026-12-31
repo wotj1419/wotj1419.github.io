@@ -1,7 +1,7 @@
 import { ArrowRight, ExternalLink, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { projectTechIconPaths } from '../../../data/assets'
-import type { Project } from '../../../data/portfolio'
+import { technologyIcons } from '../../../data/assets'
+import type { Project, DetailTechnology } from '../../../types/project'
 import './project-sections.css'
 
 const parts = {
@@ -39,22 +39,22 @@ export function StateFlow({ steps }: { steps: [FlowStep, FlowStep, FlowStep] }) 
   )
 }
 
-const techNames: Record<string, string> = {
-  VueJS: 'Vue 3',
-  ReactJS: 'React',
-  TailwindCSS: 'Tailwind CSS',
-}
-const icons: Record<string, string> = projectTechIconPaths
-
-export function ProjectStack({ project, additional }: { project: Project; additional: string[] }) {
+const icons: Partial<Record<DetailTechnology, string>> = technologyIcons
+export function ProjectStack({
+  project,
+  additional,
+}: {
+  project: Project
+  additional: DetailTechnology[]
+}) {
   return (
     <div className="project-stack">
       <ProjectHeading title="기술 스택" />
       <ul aria-label="사용 기술">
-        {[...project.tech, ...additional].map((tech) => (
+        {[...project.technologies, ...additional].map((tech) => (
           <li key={tech}>
             {icons[tech] && <img src={icons[tech]} alt={tech} width="18" height="18" />}
-            <span aria-hidden={!!icons[tech]}>{techNames[tech] ?? tech}</span>
+            <span aria-hidden={!!icons[tech]}>{tech}</span>
           </li>
         ))}
       </ul>
