@@ -1,7 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { profile } from '../../data/profile'
-import { useSectionSnap } from '../../hooks/scroll/useSectionSnap'
 
 const focusWords = ['사용자의 다음 행동을', '입력 오류를 알릴 시점을', '화면이 바뀌는 순간을']
 
@@ -9,7 +8,6 @@ type HeroProps = { isMotionPaused: boolean; introSkipped: boolean; onToggle: () 
 
 export function Hero({ isMotionPaused, introSkipped, onToggle }: HeroProps) {
   const [focusWordIndex, setFocusWordIndex] = useState(0)
-  useSectionSnap(isMotionPaused)
 
   useEffect(() => {
     if (isMotionPaused) return
