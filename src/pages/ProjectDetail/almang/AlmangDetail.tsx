@@ -1,87 +1,12 @@
-import { useState } from 'react'
+import { Screenshot } from '../../../components/common/Screenshot'
+import { almangAssets } from './assets'
+import { BidSimulator } from './BidSimulator'
 import { ArrowRight, CalendarDays, Hourglass } from 'lucide-react'
 import { almangProject as project, caseStudies, techReasons } from '../../../data/projects/almang'
-import { CodeLink, StateFlow, ProjectHeading, Screenshot } from '../components/ProjectSections'
+import { CodeLink, ProjectHeading } from '../components/ProjectSections'
 import './almang.css'
 
-const assets = '/assets/almang/'
 const source = 'https://github.com/wotj1419/almaengi/blob/develop/fe/src/'
-const bids = [
-  {
-    image: 'typing',
-    label: '입력 중',
-    status: '입력 중',
-    amount: '1,200원',
-    text: '네 자리까지 입력한 상태입니다. 경고는 보류하고 입찰 버튼은 비활성화합니다.',
-  },
-  {
-    image: 'limit',
-    label: '상한 초과',
-    status: '불가',
-    amount: '16,000원',
-    text: '상한인 12,384원을 넘기면 입력란 아래에 이유를 알리고 입찰을 막습니다.',
-  },
-  {
-    image: 'valid',
-    label: '금액 수정',
-    status: '가능',
-    amount: '12,000원',
-    text: '허용 범위에 들어오면 경고가 사라지고 입찰 버튼이 연두색으로 바뀝니다.',
-  },
-  {
-    image: 'received',
-    label: '접수 완료',
-    status: '접수 완료',
-    amount: '12,000원',
-    text: '입찰에 성공하면 경매 목록으로 돌아가 화면 아래에 접수 안내를 표시합니다.',
-  },
-]
-
-function BidSimulator() {
-  const [activeBidIndex, setActiveBidIndex] = useState(0)
-  const current = bids[activeBidIndex]
-  return (
-    <div className="alm-demo demo-panel">
-      <Screenshot
-        key={current.image}
-        src={assets + current.image + '.png'}
-        title={current.label}
-        className={'alm-' + current.image}
-      />
-      <div className="alm-demo-content">
-        <div className="alm-demo-intro">
-          <h4>프로토타입 검증 · 시급 10,320~12,384원</h4>
-          <p>16,000원으로 입찰을 시도한 뒤 12,000원으로 수정해 접수까지 확인했습니다.</p>
-        </div>
-        <div className="alm-steps" role="group" aria-label="희망 시급 입력 단계">
-          {bids.map(({ label, amount, image }, index) => (
-            <button
-              key={label}
-              onClick={() => setActiveBidIndex(index)}
-              aria-pressed={activeBidIndex === index}
-            >
-              <span>
-                {index + 1}. {label}
-              </span>
-              <strong>{image === 'received' ? '목록 복귀' : amount}</strong>
-            </button>
-          ))}
-        </div>
-        <div aria-live="polite" aria-atomic="true">
-          <StateFlow
-            steps={[
-              ['점주 상한', '12,384원'],
-              ['직원 제안', current.amount],
-              ['입찰', current.status],
-            ]}
-          />
-          <p className="alm-caption">{current.text}</p>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 export function AlmangDetail() {
   const { wage, login, approval } = caseStudies
   const { react, zustand, query, axios } = techReasons
@@ -99,8 +24,8 @@ export function AlmangDetail() {
             playsInline
             preload="none"
             aria-label="점주와 직원의 대타 경매 시연"
-            poster={assets + 'auction.png'}
-            src={assets + 'auction.mp4'}
+            poster={almangAssets + 'auction.png'}
+            src={almangAssets + 'auction.mp4'}
           />
           <figcaption>공고 등록부터 입찰 접수까지 · 17초, 무음</figcaption>
         </figure>
@@ -132,7 +57,7 @@ export function AlmangDetail() {
           <div className="alm-pair demo-panel">
             <figure>
               <Screenshot
-                src={assets + 'home.png'}
+                src={almangAssets + 'home.png'}
                 title="점주 홈"
                 alt="점주 홈"
                 className="alm-home"
@@ -141,7 +66,7 @@ export function AlmangDetail() {
             </figure>
             <figure>
               <Screenshot
-                src={assets + 'employees.png'}
+                src={almangAssets + 'employees.png'}
                 title="직원 관리"
                 alt="직원 관리"
                 className="alm-employees"
@@ -186,7 +111,7 @@ export function AlmangDetail() {
               <strong>사장님 승인 대기 중</strong>
             </figcaption>
             <Screenshot
-              src={assets + 'pending.png'}
+              src={almangAssets + 'pending.png'}
               title="가입 승인 대기"
               alt="초대 코드 확인 후 점주의 승인을 기다리는 매장 합류 화면"
             />
@@ -204,7 +129,7 @@ export function AlmangDetail() {
               <strong>해당일은 근무가 없습니다.</strong>
             </figcaption>
             <Screenshot
-              src={assets + 'no-shift.png'}
+              src={almangAssets + 'no-shift.png'}
               title="근무 미배정"
               alt="선택한 날짜의 출퇴근 기록에 근무가 없다고 안내하는 직원 스케줄 화면"
             />
