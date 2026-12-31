@@ -1,0 +1,81 @@
+.portfolio
+  :is(
+    .projects-heading,
+    .tech-heading,
+    .section-heading,
+    .awards-heading,
+    .timeline-item,
+    .award-card,
+    .contact,
+    .tech-grid li
+  ) {
+  transition:
+    transform 0.75s var(--curve),
+    opacity 0.65s ease;
+}
+.portfolio .tech-grid li {
+  transition-duration: 0.32s, 0.25s;
+}
+.portfolio .tech-grid li:nth-child(3n + 2) {
+  transition-delay: 0.06s;
+}
+.portfolio .tech-grid li:nth-child(3n + 3) {
+  transition-delay: 0.12s;
+}
+.portfolio.revealing
+  :is(
+    .projects-heading,
+    .tech-heading,
+    .section-heading,
+    .awards-heading,
+    .timeline-item,
+    .award-card,
+    .contact,
+    .tech-grid li
+  ):not(.on-stage):not(:focus-within) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+@keyframes glint {
+  40% {
+    transform: rotate(-12deg) scale(1.22);
+    filter: drop-shadow(0 0 6px #8fefad);
+  }
+}
+.portfolio.still *,
+.portfolio.still *::before,
+.portfolio.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.portfolio .intro.skip h1::before,
+.portfolio .intro.skip .art * {
+  animation: none !important;
+}
+.portfolio.still .mast:before {
+  opacity: 1;
+}
+.portfolio.still .paper::before {
+  --read: 0;
+}
+.portfolio.still .project-image-button:hover img,
+.portfolio.still .tech-grid li:hover .tech-item {
+  transform: none;
+}
+.portfolio.still
+  :is(
+    .projects-heading,
+    .tech-heading,
+    .section-heading,
+    .awards-heading,
+    .timeline-item,
+    .award-card,
+    .contact,
+    .tech-grid li
+  ) {
+  opacity: 1;
+  transform: none;
+}
+html:has(.still) {
+  scroll-behavior: auto;
+}

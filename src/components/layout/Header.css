@@ -1,0 +1,63 @@
+.portfolio .mast {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--mast-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc((100vw - var(--width)) / 2);
+  z-index: 20;
+}
+.mast:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f9fcfae0;
+  backdrop-filter: blur(17px);
+  opacity: var(--mast-opacity, clamp(0, var(--progress) * 5, 1));
+}
+.mast nav {
+  gap: clamp(18px, 3vw, 44px);
+  font-size: 0.9rem;
+  color: #243e36;
+  font-weight: 570;
+}
+.mast nav a {
+  position: relative;
+  padding-block: 10px;
+}
+.mast nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--curve);
+}
+.mast nav a:hover::after {
+  transform: scaleX(1);
+}
+.wordmark {
+  white-space: nowrap;
+  font-size: 1.2rem;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 830;
+}
+.reading {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--read));
+}

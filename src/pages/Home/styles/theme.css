@@ -1,0 +1,45 @@
+.portfolio {
+  --ink: #101e1c;
+  --accent: #007858;
+  --dark: #063832;
+  --paper: #f7fbfa;
+  --width: min(86vw, 1240px);
+  --mast-height: 42px;
+  --curve: cubic-bezier(0.2, 0.72, 0.19, 1);
+  --progress: 0;
+  --read: 0;
+  color: var(--ink);
+  isolation: isolate;
+  position: relative;
+  --page-bottom: 48px;
+  padding-bottom: var(--page-bottom);
+  background-color: var(--paper);
+  overflow: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.portfolio :is(a, button):focus-visible {
+  outline: 3px solid #009b73;
+  outline-offset: 4px;
+}
+.portfolio button {
+  cursor: pointer;
+}
+.portfolio a,
+.portfolio button {
+  -webkit-tap-highlight-color: transparent;
+}
+.portfolio .paper {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 42%, #c2f1e4, transparent 43%),
+    linear-gradient(124deg, #fff 6%, #f0f9f6 62%, #e9f6f3);
+}
+.portfolio .paper:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23noise)' opacity='.7' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}

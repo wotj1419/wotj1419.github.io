@@ -1,0 +1,64 @@
+.section,
+.awards {
+  --section-padding: 72px;
+  width: min(100% - 40px, 920px);
+  margin: 0 auto;
+  padding: var(--section-padding) 0;
+}
+.section-heading {
+  margin-bottom: 32px;
+}
+.section-heading > span,
+.tech-heading > span,
+.projects-heading > span,
+.awards-heading > span {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #00693e;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+.section-heading h2,
+.tech-heading h2,
+.projects-heading h2,
+.awards-heading h2 {
+  margin: 0;
+  color: #111827;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.timeline {
+  display: grid;
+  gap: 16px;
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 28px;
+  padding: 28px;
+  border: 1px solid #e6ebf1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 18px 45px #141e2d0d;
+}
+.timeline-item time {
+  color: #00693e;
+  font-weight: 900;
+}
+.timeline-item h3 {
+  margin: 0 0 12px;
+  color: #172033;
+}
+.timeline-item strong {
+  color: #14532d;
+}
+.timeline-item ul {
+  margin: 18px 0 0;
+  padding-left: 20px;
+}
+.timeline-item li {
+  color: #657487;
+  line-height: 1.75;
+}

@@ -1,0 +1,142 @@
+@media (max-width: 980px) {
+  .tech-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .project-card {
+    gap: 28px;
+    padding: 26px;
+  }
+  .project-image-button {
+    flex-basis: 48%;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px 16px;
+  }
+  .section,
+  .awards,
+  .contact {
+    --section-padding: 52px;
+    width: calc(100% - 28px);
+    padding: var(--section-padding) 0;
+  }
+  .timeline-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .project-list {
+    gap: 35px;
+  }
+  .projects {
+    padding: 70px 20px;
+  }
+  .projects-heading {
+    margin-bottom: 38px;
+  }
+  .projects-heading p {
+    line-height: 1.6;
+  }
+  .project-description {
+    font-size: 1rem;
+  }
+  .project-image-button {
+    flex: auto;
+  }
+  .project-card {
+    padding: 22px;
+  }
+  .project-tech-icons {
+    margin-bottom: 24px;
+  }
+  .tech {
+    padding: 70px 16px;
+  }
+  .tech-heading h2 {
+    font-size: 1.8rem;
+  }
+  .tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 8px;
+  }
+  .tech-grid strong {
+    font-size: 0.86rem;
+  }
+  .tech-grid li {
+    font-size: 0.8rem;
+  }
+  .tabs {
+    margin-bottom: 32px;
+  }
+  .tabs button {
+    font-size: 0.84rem;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 480px) {
+  nav {
+    gap: 10px;
+    font-size: clamp(0.68rem, 3.2vw, 0.82rem);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 0.7fr 1fr 1fr;
+    width: 100%;
+    border-radius: 22px;
+  }
+  .tabs button:first-child {
+    grid-row: span 2;
+    border-radius: 18px;
+  }
+  .tabs button {
+    padding-inline: 4px;
+  }
+  .tech-item {
+    width: 56px;
+    height: 56px;
+  }
+  .tech-item img {
+    width: 32px;
+    height: 32px;
+  }
+  .project-tech-icons {
+    gap: 6px;
+  }
+  .project-tech-icons img {
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+  }
+  .projects {
+    padding-inline: 14px;
+  }
+  .timeline-item,
+  .award-card {
+    padding: 20px;
+    gap: 12px;
+  }
+}
+@media (max-width: 375px) {
+  nav {
+    gap: 8px;
+  }
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .project-card {
+    padding: 16px;
+  }
+  .detail-button {
+    padding-inline: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

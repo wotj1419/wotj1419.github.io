@@ -1,0 +1,88 @@
+.portfolio .projects {
+  position: relative;
+  z-index: 2;
+}
+.portfolio .project-list {
+  width: var(--width);
+  gap: clamp(36px, 8vh, 86px);
+}
+.portfolio .project-description {
+  margin-bottom: 24px;
+}
+.portfolio .project-tech-icons {
+  margin-bottom: 24px;
+}
+.portfolio .project-card {
+  --in: 1;
+  --covered: 0;
+  background: #fff;
+  border-color: #07403014;
+  box-shadow: 0 24px 70px #0d413512;
+}
+.stacked .project-card.pinnable {
+  position: sticky;
+  top: calc(var(--mast-height) + 14px * (1 + var(--i)));
+  clip-path: inset(-45px -55px max(-45px, calc(95% * var(--covered) - 4%)) -55px);
+}
+.stacked .project-card {
+  transform-origin: top;
+  transform: perspective(1100px) translateY(calc(60px - var(--in) * 60px))
+    rotateX(calc(8deg - var(--in) * 8deg))
+    scale(calc(0.95 + 0.05 * var(--in) - 0.05 * var(--covered)));
+  opacity: calc(0.12 + 0.88 * var(--in));
+  filter: brightness(calc(1 - 0.1 * var(--covered)));
+}
+/* Restore document order for keyboard navigation through overlapping cards. */
+.stacked .project-list:has(:focus-visible:not([data-return-focus])) .project-card {
+  /* Static cards keep their computed top for measuring the next wheel stop. */
+  position: static;
+  clip-path: none;
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+.stacked .project-list:has(:focus-visible:not([data-return-focus])) .project-image-button img {
+  clip-path: none;
+}
+.stacked .project-list:has(:focus-visible:not([data-return-focus])) .project-image-button:after {
+  display: none;
+}
+.portfolio .project-card button {
+  scroll-margin-block: 100px 16px;
+}
+.scan .project-image-button {
+  position: relative;
+  background:
+    linear-gradient(30deg, transparent 49.8%, #11806255 50%, transparent 50.2%),
+    linear-gradient(-30deg, transparent 49.8%, #11806255 50%, transparent 50.2%), #eff9f4;
+  border: 1px solid #00693e45;
+}
+.scan .project-image-button:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #139c73;
+  box-shadow: 0 0 13px #00ebbb;
+  left: calc(100% * var(--in));
+}
+.scan .project-image-button img {
+  clip-path: inset(0 calc(100% - var(--in) * 100%) 0 0);
+}
+.portfolio .project-image-button img {
+  transition: transform 0.65s var(--curve);
+}
+.portfolio .project-image-button:hover img {
+  transform: scale(1.055);
+}
+.portfolio .detail-button {
+  background: var(--dark);
+  transition:
+    background 0.3s,
+    transform 0.3s;
+}
+.portfolio .detail-button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}

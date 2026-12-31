@@ -1,0 +1,344 @@
+@media (max-width: 1100px) {
+  .portfolio {
+    --width: 90vw;
+  }
+  .portfolio :is(.section, .awards, .contact) {
+    width: min(86vw, 920px);
+  }
+  .intro-inner {
+    grid-template-columns: 48% 52%;
+  }
+  .intro .copy p {
+    max-width: 370px;
+  }
+  .intro .wide {
+    display: none;
+  }
+  .intro .art {
+    width: min(116%, 79svh);
+    margin: 0;
+  }
+}
+@media (max-width: 780px) {
+  .portfolio {
+    --mast-height: 32px;
+  }
+  .portfolio .intro .links a,
+  .portfolio .top-link {
+    min-height: 44px;
+  }
+  .wordmark {
+    font-size: 1rem;
+  }
+  .mast nav {
+    gap: 15px;
+    font-size: 0.79rem;
+  }
+  .mast nav a {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: var(--mast-height);
+    padding: 0;
+  }
+  /* Keep a 44px touch target below the slim mobile bar. */
+  .mast nav a::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 44px;
+  }
+  .portfolio .intro {
+    padding: 66px 0 98px;
+    min-height: 100svh;
+  }
+  .intro-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+  }
+  .intro .art {
+    grid-row: 1;
+    width: min(83vw, 44svh, 420px);
+    margin: -4% 0 -3%;
+    transform: translateY(calc(var(--progress) * 45px));
+  }
+  .intro .copy {
+    text-align: center;
+    transform-origin: center;
+  }
+  .intro .copy p {
+    font-size: 1rem;
+    margin: 19px auto 0;
+    max-width: min(96%, 380px);
+    text-wrap: balance;
+  }
+  .intro .eyebrow {
+    justify-content: center;
+    font-size: 0.69rem;
+  }
+  .intro .eyebrow i {
+    display: none;
+  }
+  .portfolio .intro h1 {
+    font-size: clamp(62px, 13vw, 85px);
+    margin: 12px 0 10px;
+  }
+  .intro .english {
+    font-size: 0.75rem;
+  }
+  .intro .links {
+    margin-top: 21px;
+    justify-content: center;
+    gap: 23px;
+    font-size: 0.9rem;
+  }
+  .links .primary {
+    padding: 13px 18px;
+    gap: 10px;
+  }
+}
+@media (max-width: 780px) {
+  .portfolio :is(.projects, .tech) {
+    --section-padding: 60px;
+  }
+  .portfolio .tech {
+    padding-inline: 16px;
+  }
+  .portfolio .project-list {
+    gap: 32px;
+  }
+  .portfolio .tabs {
+    max-width: 100%;
+  }
+  .portfolio .tech-grid {
+    gap: 12px 8px;
+  }
+  .portfolio .tech-grid li {
+    padding: 12px 4px;
+  }
+  .portfolio .tech-grid .tech-item {
+    width: 44px;
+    height: 44px;
+  }
+  .portfolio .award-card {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  .portfolio .award-card button {
+    margin: 0;
+  }
+  .portfolio .award-card p span {
+    display: none;
+  }
+  .portfolio .award-card p b {
+    display: block;
+  }
+  .portfolio .contact-links a {
+    padding: 12px;
+  }
+  .portfolio .timeline::before {
+    left: -11px;
+  }
+  .portfolio .timeline-item:before {
+    left: -16px;
+  }
+}
+@media (max-width: 490px) {
+  .mast nav {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: clamp(7px, 2.5vw, 12px);
+    font-size: clamp(0.75rem, 3.2vw, 0.8rem);
+  }
+  .mast {
+    gap: 8px;
+  }
+  .wordmark {
+    font-size: clamp(0.7rem, 3.2vw, 0.92rem);
+  }
+  .intro .copy p {
+    font-size: 0.94rem;
+    max-width: 310px;
+  }
+  .portfolio .tech-grid {
+    width: 100%;
+  }
+}
+@media (max-width: 375px) {
+  .mast nav {
+    gap: 6px;
+  }
+  .portfolio .mast {
+    padding-inline: 3vw;
+  }
+}
+@media (max-width: 355px) {
+  .portfolio .mast {
+    gap: 4px;
+    padding-inline: 2vw;
+  }
+  .mast nav {
+    gap: 4px;
+    font-size: 0.7rem;
+  }
+  .mast nav a {
+    min-width: 36px;
+  }
+}
+@media (max-height: 680px) and (min-width: 781px) {
+  .portfolio .intro {
+    min-height: 100svh;
+    padding-block: 64px 84px;
+  }
+  .intro .art {
+    width: min(105%, 76svh);
+  }
+  .intro .copy :is(p, .links) {
+    margin-top: 22px;
+  }
+}
+@media (min-width: 600px) and (max-width: 780px) and (max-height: 705px) {
+  .intro-inner {
+    grid-template-columns: 47% 53%;
+  }
+  .intro .copy {
+    text-align: left;
+    transform-origin: left;
+  }
+  .intro .art {
+    grid-area: 1 / 2;
+    width: 114%;
+    margin: 0;
+  }
+  .intro .eyebrow,
+  .intro .links {
+    justify-content: flex-start;
+  }
+  .portfolio .intro h1 {
+    font-size: 9.6vw;
+    margin: 18px 0 12px;
+  }
+  .intro .copy p {
+    font-size: 0.93rem;
+    margin-inline: 0;
+  }
+}
+@media (max-width: 599px) and (max-height: 680px) {
+  .portfolio .intro {
+    padding: 60px 0 82px;
+  }
+  .intro .art {
+    width: min(74vw, 37svh);
+  }
+  .portfolio .intro h1 {
+    font-size: 56px;
+    margin: 8px 0;
+  }
+  .intro .copy p,
+  .intro .links {
+    margin-top: 13px;
+  }
+  .intro .copy p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+}
+
+/* Leave just a preview of the next card on taller displays. */
+.portfolio.stacked:not(.still) #home .project-list {
+  gap: max(32px, 8svh, calc(24svh - 110px), calc(100svh - 920px));
+}
+.portfolio.stacked:not(.still) #home .project-card {
+  min-height: min(720px, calc(76svh - 92px));
+}
+@media (max-width: 760px) {
+  .portfolio #home .projects-heading {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .portfolio #home .project-card {
+    padding-block: 16px;
+    gap: 18px;
+  }
+  .portfolio #home .project-highlight {
+    margin-top: -4px;
+  }
+  .portfolio #home .project-card .tag {
+    margin-bottom: 10px;
+  }
+  .portfolio #home :is(.project-description, .project-tech-icons, .project-highlight) {
+    margin-bottom: 16px;
+  }
+  .portfolio #home .project-image-button {
+    flex: none;
+  }
+  .portfolio #home .project-image-button img {
+    max-height: clamp(110px, calc(100svh - 620px), 300px);
+    object-fit: contain;
+    background: white;
+  }
+}
+@media (max-width: 390px) {
+  .portfolio #home .project-card {
+    padding-inline: 14px;
+  }
+  .portfolio #home .project-highlight strong {
+    letter-spacing: -0.025em;
+  }
+}
+@media (max-width: 760px) and (max-height: 815px) {
+  .portfolio #home .projects-heading {
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .portfolio #home .project-card {
+    padding-block: 12px;
+    gap: 12px;
+  }
+  .portfolio #home :is(.project-description, .project-tech-icons, .project-highlight) {
+    margin-bottom: 12px;
+  }
+  .portfolio #home .project-description {
+    line-height: 1.55;
+  }
+  .portfolio #home .projects-heading p {
+    line-height: 1.4;
+  }
+  .portfolio #home .project-info .project-award {
+    margin-bottom: 10px;
+  }
+  .portfolio #home .project-info h3 {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .portfolio #home .projects-heading {
+    margin-bottom: 10px;
+  }
+  .portfolio #home .projects-heading p {
+    font-size: 0.92rem;
+  }
+  .portfolio #home .project-card {
+    padding-block: 10px;
+    gap: 9px;
+  }
+  .portfolio #home .project-image-button img {
+    max-height: clamp(84px, calc(100svh - 577px), 110px);
+  }
+  .portfolio #home .project-card .tag {
+    margin-bottom: 6px;
+  }
+  .portfolio #home .project-info h3 {
+    margin-bottom: 4px;
+    font-size: 1.95rem;
+  }
+  .portfolio #home .project-description {
+    line-height: 1.45;
+  }
+  .portfolio #home :is(.project-description, .project-tech-icons, .project-highlight) {
+    margin-bottom: 9px;
+  }
+}

@@ -1,0 +1,42 @@
+#home,
+#tech,
+#projects,
+#experience,
+#contact {
+  scroll-margin-top: 62px;
+}
+.projects-heading,
+.tech-heading,
+.timeline-item,
+.award-card {
+  word-break: keep-all;
+  text-wrap: pretty;
+}
+.project-info {
+  min-width: 0;
+  word-break: keep-all;
+}
+.project-highlight {
+  margin: -10px 0 24px;
+  padding-left: 12px;
+  border-left: 3px solid #a8d7bf;
+  line-height: 1.5;
+  font-size: 0.82rem;
+}
+.project-highlight strong {
+  display: block;
+  margin-top: 2px;
+  color: #00693e;
+  font-size: 0.97rem;
+  word-break: keep-all;
+}
+.award-card button {
+  padding: 12px 0 4px;
+  background: transparent;
+  color: #00693e;
+  font-weight: 700;
+  cursor: pointer;
+}
+.award-card button:hover {
+  text-decoration: underline;
+}

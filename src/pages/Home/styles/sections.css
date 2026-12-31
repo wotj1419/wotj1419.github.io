@@ -1,0 +1,211 @@
+.portfolio .projects-heading,
+.portfolio .tech-heading {
+  padding: 0 20px;
+}
+.portfolio .tech-grid {
+  width: min(var(--width), 960px);
+  gap: 14px;
+}
+.portfolio .tech-grid li {
+  background: #ffffffde;
+  border: 1px solid #cfe4dc;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 0 #d9eee6,
+    0 12px 26px #0945320b;
+  color: #405e55;
+  padding: 16px 6px;
+}
+.portfolio .tech-grid strong {
+  color: var(--dark);
+}
+.portfolio .tech-grid .tech-item {
+  width: 56px;
+  height: 56px;
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+.portfolio .tech-grid li:hover {
+  border-color: #87caba;
+}
+.portfolio .tabs button {
+  color: #36554b;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.portfolio .tabs button[aria-pressed='true'] {
+  color: white;
+  background: var(--dark);
+}
+.portfolio :is(.projects-heading, .tech-heading, .section-heading, .awards-heading) {
+  display: grid;
+  gap: 10px;
+  margin-bottom: clamp(26px, 4vw, 42px);
+  text-align: center;
+}
+.portfolio :is(.projects-heading, .tech-heading, .section-heading, .awards-heading) > span {
+  color: var(--accent);
+  font: 700 0.79rem/1.5 var(--font-family);
+  letter-spacing: 0.12em;
+  margin: 0;
+}
+.portfolio :is(.projects-heading, .tech-heading, .section-heading, .awards-heading) h2 {
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.portfolio .projects-heading p {
+  margin: 0;
+  color: #456259;
+}
+.portfolio :is(.timeline-item, .award-card) {
+  border: 1px solid #cfe4dc;
+  border-radius: 18px;
+  box-shadow:
+    0 4px 0 #d9eee6,
+    0 14px 32px #0945320a;
+}
+.portfolio .timeline {
+  gap: 24px;
+}
+.portfolio .timeline-item time {
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.portfolio :is(.timeline-item, .award-card) h3 {
+  color: var(--dark);
+  line-height: 1.4;
+}
+.portfolio .timeline-item li,
+.portfolio .award-card p {
+  color: #425e56;
+}
+.portfolio .timeline-item li::marker {
+  color: var(--accent);
+}
+.portfolio .award-card {
+  align-items: center;
+  width: 100%;
+  gap: 24px;
+}
+.portfolio .award-card svg {
+  color: var(--accent);
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: 16px;
+  background: #dff6ed;
+}
+.portfolio .award-card button {
+  margin-left: auto;
+  background: var(--dark);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 10px;
+}
+.portfolio .award-card button:hover {
+  background: var(--accent);
+  text-decoration: none;
+}
+.portfolio .contact {
+  position: relative;
+  text-align: center;
+  padding: clamp(38px, 6vw, 72px) 16px;
+  margin-block: 48px;
+  border: 0;
+  background: radial-gradient(ellipse, #ffffffec 10%, #ffffff66 58%, transparent 74%);
+}
+.portfolio .contact::before,
+.portfolio .contact::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: solid var(--accent);
+}
+.portfolio .contact::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.portfolio .contact::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+.portfolio .contact-links {
+  justify-content: center;
+  gap: 12px;
+}
+.portfolio .contact-links a {
+  background: white;
+  border: 1px solid #cfe4dc;
+  border-radius: 12px;
+  padding: 13px 17px;
+  color: var(--dark);
+}
+.portfolio .contact-links a:first-child,
+.portfolio .contact-links a:hover {
+  background: var(--dark);
+  color: white;
+}
+.portfolio .contact-links a:first-child:hover {
+  background: var(--accent);
+}
+.portfolio .tabs {
+  background: #dfece6a8;
+}
+.portfolio .tech-item {
+  transition:
+    transform 0.37s var(--curve),
+    box-shadow 0.37s;
+}
+.portfolio .tech-grid li:hover .tech-item {
+  transform: perspective(250px) translateY(-7px) rotateY(var(--lean, 0deg));
+  box-shadow: 0 14px 20px #0634231c;
+}
+.portfolio .timeline {
+  position: relative;
+}
+.portfolio .timeline:before {
+  content: '';
+  position: absolute;
+  left: -19px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #0589664a;
+}
+.portfolio .timeline-item {
+  position: relative;
+}
+.portfolio .timeline-item:before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: -24px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px #008a6418;
+}
+.portfolio :is(.timeline-item, .award-card) {
+  background: #ffffffda;
+}
+.portfolio .award-card.on-stage svg {
+  animation: glint 2.6s 1 both;
+}
+.portfolio .top-link {
+  display: flex;
+  width: max-content;
+  margin: auto;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
