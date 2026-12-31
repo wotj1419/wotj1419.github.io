@@ -1,4 +1,5 @@
 import { clampProgress } from './clampProgress'
+
 export function createContactLayoutUpdater(root: HTMLElement, isMotionPaused: boolean) {
   const footer = root.querySelector<HTMLElement>('#home > #contact')
   const panel = footer?.querySelector<HTMLElement>('.contact')

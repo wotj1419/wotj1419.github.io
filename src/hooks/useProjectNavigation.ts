@@ -1,6 +1,8 @@
 import { useState, useCallback, useRef, useLayoutEffect } from 'react'
 import { projects } from '../data/projects'
 import type { SelectProject } from '../types/project'
+import { ensureProjectTriggerVisible } from './scroll/projectFocus'
+
 function getProjectFromUrl() {
   return projects.find((project) => location.hash === '#projects/' + project.id)
 }
@@ -41,18 +43,11 @@ export function useProjectNavigation() {
         trigger.addEventListener('blur', () => delete trigger.dataset.returnFocus, { once: true })
       }
       trigger?.focus({ preventScroll: true })
-      const ensureTriggerVisible = (center: boolean) => {
-        if (!trigger) return
-        const rect = trigger.getBoundingClientRect()
-        if (center || rect.top < 96 || rect.bottom > innerHeight - 12) {
-          trigger.scrollIntoView?.({ behavior: 'instant', block: 'center' })
-        }
-      }
-      ensureTriggerVisible(resized)
+      ensureProjectTriggerVisible(trigger, resized)
       // Let history traversal and sticky positioning finish before restoring normal anchor navigation.
       const frame = requestAnimationFrame(() => {
         history.scrollRestoration = saved.restoration
-        ensureTriggerVisible(false)
+        ensureProjectTriggerVisible(trigger)
       })
       return () => cancelAnimationFrame(frame)
     } else if (location.hash === '#projects') {

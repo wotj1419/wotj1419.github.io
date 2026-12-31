@@ -1,4 +1,5 @@
 import type { TechnologyName } from '../data/assets'
+
 export type ProjectId = 'itda' | 'almang' | 'anvi'
 export type SelectProject = (id: ProjectId, trigger: HTMLButtonElement) => void
 export type Project = {

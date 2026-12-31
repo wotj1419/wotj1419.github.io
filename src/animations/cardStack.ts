@@ -1,4 +1,5 @@
 import { clampProgress } from './clampProgress'
+
 export function createCardStackUpdater(
   root: HTMLElement,
   isMotionPaused: boolean,

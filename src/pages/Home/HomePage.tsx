@@ -9,6 +9,7 @@ import { TechStack } from './TechStack'
 import { useSectionSnap } from '../../hooks/scroll/useSectionSnap'
 import type { TechCategory } from '../../data/technologies'
 import type { SelectProject } from '../../types/project'
+
 type HomePageProps = {
   pageRef: React.Ref<HTMLDivElement>
   isMotionPaused: boolean

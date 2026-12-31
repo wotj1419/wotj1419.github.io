@@ -7,21 +7,21 @@ import type { drawHeroCanvas } from './heroCanvas'
 
 type MotionOptions = {
   draw?: typeof drawHeroCanvas
-  duration?: number
-  exponent?: number
-  take?: number
-  still: boolean
-  active?: boolean
+  introDurationSeconds?: number
+  cardRevealExponent?: number
+  replayKey?: number
+  isMotionPaused: boolean
+  isActive?: boolean
   introSkipped: boolean
 }
 
 export function usePortfolioMotion({
   draw,
-  duration = 2.25,
-  exponent = 2,
-  take = 0,
-  still,
-  active = true,
+  introDurationSeconds = 2.25,
+  cardRevealExponent = 2,
+  replayKey = 0,
+  isMotionPaused,
+  isActive = true,
   introSkipped,
 }: MotionOptions) {
   const page = useRef<HTMLDivElement>(null)
@@ -29,14 +29,14 @@ export function usePortfolioMotion({
   useLayoutEffect(() => {
     if (!page.current) return
     const root = page.current
-    root.inert = !active
+    root.inert = !isActive
     if (!window.IntersectionObserver || !window.ResizeObserver) return
     const hero = root.querySelector<HTMLElement>('.intro')!
     const canvas = hero.querySelector('canvas')
     const ctx = canvas?.getContext('2d')
-    const updateContact = createContactLayoutUpdater(root, still)
-    const updateCards = createCardStackUpdater(root, still, exponent)
-    const stopObservingReveals = observeSectionReveals(root, still)
+    const updateContact = createContactLayoutUpdater(root, isMotionPaused)
+    const updateCards = createCardStackUpdater(root, isMotionPaused, cardRevealExponent)
+    const stopObservingReveals = observeSectionReveals(root, isMotionPaused)
     let pointerX = 0,
       pointerY = 0,
       x = 0,
@@ -50,7 +50,7 @@ export function usePortfolioMotion({
     function handlePointerMove(e: PointerEvent) {
       pointerX = (e.clientX / innerWidth) * 2 - 1
       pointerY = (e.clientY / innerHeight) * 2 - 1
-      if (still) return
+      if (isMotionPaused) return
       const item = e.target instanceof Element && e.target.closest<HTMLElement>('.tech-grid li')
       if (item) {
         const bounds = item.getBoundingClientRect()
@@ -72,7 +72,7 @@ export function usePortfolioMotion({
       else root.style.removeProperty('--mast-opacity')
       updateContact(viewportHeight)
       heroVisible = progress < 0.98
-      root.style.setProperty('--progress', String(still ? 0 : progress))
+      root.style.setProperty('--progress', String(isMotionPaused ? 0 : progress))
       root.style.setProperty(
         '--read',
         String(
@@ -87,8 +87,8 @@ export function usePortfolioMotion({
     function animate(now: number) {
       if (needsLayout) updateLayout()
       if (
-        !still &&
-        active &&
+        !isMotionPaused &&
+        isActive &&
         heroVisible &&
         !document.hidden &&
         now - lastFrameTime >= 1000 / 60 - 1
@@ -101,12 +101,12 @@ export function usePortfolioMotion({
         hero.style.setProperty('--y', y.toFixed(4))
         if (ctx) {
           const elapsedSeconds = (now - start) / 1000
-          const intro = introSkipped ? 1 : clampProgress(elapsedSeconds / duration)
+          const intro = introSkipped ? 1 : clampProgress(elapsedSeconds / introDurationSeconds)
           draw?.(ctx, elapsedSeconds, x, y, progress, intro)
         }
       }
       frameId = 0
-      if (!still && active && heroVisible) frameId = requestAnimationFrame(animate)
+      if (!isMotionPaused && isActive && heroVisible) frameId = requestAnimationFrame(animate)
     }
     function scheduleLayout() {
       needsLayout = true
@@ -115,13 +115,13 @@ export function usePortfolioMotion({
     function resize() {
       if (canvas && ctx) {
         const width = Math.min(1500, Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio)))
-        if (canvas.width === width && canvas.height === width && !still && active) {
+        if (canvas.width === width && canvas.height === width && !isMotionPaused && isActive) {
           scheduleLayout()
           return
         }
         canvas.width = canvas.height = width
         ctx.setTransform(width / 720, 0, 0, width / 720, 0, 0)
-        if (still || !active) draw?.(ctx, 2, 0, 0, 0, 1)
+        if (isMotionPaused || !isActive) draw?.(ctx, 2, 0, 0, 0, 1)
       }
       scheduleLayout()
     }
@@ -134,18 +134,26 @@ export function usePortfolioMotion({
     window.addEventListener('scroll', scheduleLayout, { passive: true })
     window.addEventListener('resize', resize)
     // Static canvas labels need a redraw after the web font replaces the fallback.
-    if (still) document.fonts?.addEventListener('loadingdone', resize)
+    if (isMotionPaused) document.fonts?.addEventListener('loadingdone', resize)
     return () => {
       cancelAnimationFrame(frameId)
       root.removeEventListener('focusout', scheduleLayout)
       window.removeEventListener('scroll', scheduleLayout)
       window.removeEventListener('resize', resize)
-      if (still) document.fonts?.removeEventListener('loadingdone', resize)
+      if (isMotionPaused) document.fonts?.removeEventListener('loadingdone', resize)
       window.removeEventListener('pointermove', handlePointerMove)
       observer.disconnect()
       stopObservingReveals()
     }
-  }, [draw, duration, exponent, take, still, active, introSkipped])
+  }, [
+    draw,
+    introDurationSeconds,
+    cardRevealExponent,
+    replayKey,
+    isMotionPaused,
+    isActive,
+    introSkipped,
+  ])
 
   return page
 }

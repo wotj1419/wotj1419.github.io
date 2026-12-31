@@ -1,5 +1,6 @@
 import { technologyIcons } from '../../data/assets'
 import type { Project, SelectProject } from '../../types/project'
+
 export function ProjectCard({ project, onSelect }: { project: Project; onSelect: SelectProject }) {
   return (
     <article className="project-card">

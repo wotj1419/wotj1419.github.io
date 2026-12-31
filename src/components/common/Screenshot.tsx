@@ -1,5 +1,6 @@
 import { Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
+
 type ScreenshotProps = {
   src: string
   title: string

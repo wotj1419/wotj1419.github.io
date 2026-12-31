@@ -16,9 +16,9 @@ export default function App() {
   const [selectedTechCategory, setSelectedTechCategory] = useState<TechCategory>('전체')
   const pageRef = usePortfolioMotion({
     draw: drawHeroCanvas,
-    duration: 1.9,
-    still: isMotionPaused,
-    active: !selectedProject,
+    introDurationSeconds: 1.9,
+    isMotionPaused,
+    isActive: !selectedProject,
     introSkipped,
   })
 

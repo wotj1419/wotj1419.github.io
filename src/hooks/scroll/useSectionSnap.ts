@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { snapConfig, positionTolerance } from './snapConfig'
 import { createSnapRangeCalculator, getTouchTarget, isInRange } from './snapPositions'
 import { startScrollAnimation } from './scrollAnimation'
+
 export function useSectionSnap(isMotionPaused: boolean) {
   useEffect(() => {
     if (isMotionPaused) return

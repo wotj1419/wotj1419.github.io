@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Screenshot } from '../../../components/common/Screenshot'
 import { techReasons, timelineSelection } from '../../../data/projects/itda'
+
 const editorImage = '/assets/itda/editor.png'
 
 const areas = [

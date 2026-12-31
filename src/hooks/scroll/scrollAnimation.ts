@@ -1,4 +1,5 @@
 import { snapConfig, positionTolerance } from './snapConfig'
+
 export function startScrollAnimation(to: number, origin: number, onComplete: () => void) {
   const from = window.scrollY
   if (Math.abs(to - from) <= positionTolerance) return

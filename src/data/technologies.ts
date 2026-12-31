@@ -1,4 +1,5 @@
 import { technologyIcons, type TechnologyName } from './assets'
+
 export const techCategories = ['전체', 'Frontend', 'Languages', 'Backend', 'Tools'] as const
 export type TechCategory = (typeof techCategories)[number]
 type Technology = {

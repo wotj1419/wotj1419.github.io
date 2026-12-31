@@ -1,6 +1,6 @@
 import { ProjectCard } from './ProjectCard'
 import { projects } from '../../data/projects'
-
+import { ensureProjectTriggerVisible } from '../../hooks/scroll/projectFocus'
 import type { SelectProject } from '../../types/project'
 
 export function ProjectList({ onSelect }: { onSelect: SelectProject }) {
@@ -18,10 +18,7 @@ export function ProjectList({ onSelect }: { onSelect: SelectProject }) {
         onFocus={(event) => {
           const target = event.target
           if (!target.matches(':focus-visible:not([data-return-focus])')) return
-          const rect = target.getBoundingClientRect()
-          if (rect.top < 96 || rect.bottom > innerHeight - 12) {
-            target.scrollIntoView?.({ behavior: 'instant', block: 'center' })
-          }
+          ensureProjectTriggerVisible(target)
         }}
       >
         {projects.map((project) => (

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { StateFlow } from '../components/ProjectSections'
 import { Screenshot } from '../../../components/common/Screenshot'
 import { almangAssets } from './assets'
+
 const bids = [
   {
     image: 'typing',

@@ -1,4 +1,4 @@
-import { pane } from './scenes'
+import { drawGlassPane } from './glassPane'
 
 type CanvasContext = CanvasRenderingContext2D
 const { sin, cos, PI } = Math
@@ -179,7 +179,7 @@ export function drawHeroCanvas(
       ctx.beginPath()
       ctx.rect(-280, 191 - lock * 376, 560, lock * 376)
       ctx.clip()
-      pane(ctx, layer, a, pitch, 43 * sin(t * 0.86 + layer) + x * 52, () =>
+      drawGlassPane(ctx, layer, a, pitch, 43 * sin(t * 0.86 + layer) + x * 52, () =>
         surface(ctx, layer, fill, t),
       )
       ctx.restore()

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
+
 const motionKey = 'portfolio-motion'
 
 function getInitialMotionPreference() {

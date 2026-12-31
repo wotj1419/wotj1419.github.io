@@ -1,4 +1,5 @@
 import { positionTolerance } from './snapConfig'
+
 type SnapRange = { start: number; end: number }
 
 function sectionTop(section: HTMLElement) {
