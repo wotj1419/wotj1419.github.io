@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import type { drawHybrid } from './hybrid'
+import type { drawHybrid } from './heroCanvas'
 
 const clamp = (n: number) => Math.max(0, Math.min(n, 1))
 

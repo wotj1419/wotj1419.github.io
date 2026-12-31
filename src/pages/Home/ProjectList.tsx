@@ -1,9 +1,9 @@
-import { projectTechIconPaths } from '../data/assets'
-import { projects } from '../data/portfolio'
+import { projectTechIconPaths } from '../../data/assets'
+import { projects } from '../../data/portfolio'
 
 export type SelectProject = (projectId: string, trigger: HTMLButtonElement) => void
 
-export function Projects({ onSelect }: { onSelect: SelectProject }) {
+export function ProjectList({ onSelect }: { onSelect: SelectProject }) {
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <div className="projects-heading">

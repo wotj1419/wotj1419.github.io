@@ -8,12 +8,12 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { ProjectHeading, ProjectStack } from './ProjectSections'
-import { AnviDetail } from './AnviDetail'
-import type { Project } from '../data/portfolio'
-import { ItdaDetail } from './ItdaDetail'
-import { AlmangDetail } from './AlmangDetail'
-import './project-blueprint.css'
+import { ProjectHeading, ProjectStack } from './components/ProjectSections'
+import { AnviDetail } from './anvi/AnviDetail'
+import type { Project } from '../../data/portfolio'
+import { ItdaDetail } from './itda/ItdaDetail'
+import { AlmangDetail } from './almang/AlmangDetail'
+import './ProjectDetailPage.css'
 
 const projectDetailConfig = {
   itda: {
@@ -105,14 +105,14 @@ function focusPlayingVideo(event: React.SyntheticEvent) {
   }
 }
 
-type ProjectDetailProps = {
+type ProjectDetailPageProps = {
   project: Project
   onClose: () => void
   onList: () => void
   still: boolean
 }
 
-export function ProjectDetail({ project, onClose, onList, still }: ProjectDetailProps) {
+export function ProjectDetailPage({ project, onClose, onList, still }: ProjectDetailPageProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 

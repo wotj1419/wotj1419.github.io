@@ -1,19 +1,19 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
-import { Awards } from './components/Awards'
-import { Contact } from './components/Contact'
-import { Experience } from './components/Experience'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { ProjectDetail } from './components/ProjectDetail'
-import { Projects, type SelectProject } from './components/Projects'
-import { TechStack } from './components/TechStack'
+import { Awards } from './pages/Home/Awards'
+import { Contact } from './pages/Home/Contact'
+import { Experience } from './pages/Home/Experience'
+import { Header } from './components/layout/Header'
+import { Hero } from './pages/Home/Hero'
+import { ProjectDetailPage } from './pages/ProjectDetail/ProjectDetailPage'
+import { ProjectList, type SelectProject } from './pages/Home/ProjectList'
+import { TechStack } from './pages/Home/TechStack'
 import { projects, type TechCategory } from './data/portfolio'
-import { drawHybrid } from './motion/hybrid'
-import { usePortfolioMotion } from './motion/usePortfolioMotion'
-import './styles.css'
-import './motion/portfolio.css'
-import './components/hero.css'
+import { drawHybrid } from './animations/heroCanvas'
+import { usePortfolioMotion } from './animations/usePortfolioMotion'
+import './styles/global.css'
+import './pages/Home/styles/HomePage.css'
+import './pages/Home/Hero.css'
 
 function getProjectFromUrl() {
   return projects.find((project) => location.hash === '#projects/' + project.id)
@@ -142,7 +142,7 @@ export default function App() {
 
   if (selectedProject)
     return (
-      <ProjectDetail
+      <ProjectDetailPage
         key={selectedProject.id}
         project={selectedProject}
         onClose={closeProject}
@@ -173,7 +173,7 @@ export default function App() {
             }
           }}
         />
-        <Projects onSelect={openProject} />
+        <ProjectList onSelect={openProject} />
         <TechStack selected={selectedTechCategory} onSelect={setSelectedTechCategory} />
         <Experience />
         <Awards onSelect={openProject} />

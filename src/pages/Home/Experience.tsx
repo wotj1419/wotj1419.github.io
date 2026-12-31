@@ -1,4 +1,4 @@
-import { experiences } from '../data/portfolio'
+import { experiences } from '../../data/portfolio'
 export function Experience() {
   return (
     <section id="experience" className="section" aria-labelledby="experience-title">

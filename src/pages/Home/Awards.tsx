@@ -1,5 +1,5 @@
 import { Trophy } from 'lucide-react'
-import type { SelectProject } from './Projects'
+import type { SelectProject } from './ProjectList'
 
 export function Awards({ onSelect }: { onSelect: SelectProject }) {
   return (

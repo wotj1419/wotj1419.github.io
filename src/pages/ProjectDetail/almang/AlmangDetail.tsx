@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, CalendarDays, Hourglass } from 'lucide-react'
-import type { Project } from '../data/portfolio'
-import { CodeLink, StateFlow, ProjectHeading, Screenshot } from './ProjectSections'
+import type { Project } from '../../../data/portfolio'
+import { CodeLink, StateFlow, ProjectHeading, Screenshot } from '../components/ProjectSections'
 import './almang.css'
 
 const assets = '/assets/almang/'

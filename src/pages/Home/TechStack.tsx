@@ -1,4 +1,4 @@
-import { techCategories, technologies, type TechCategory } from '../data/portfolio'
+import { techCategories, technologies, type TechCategory } from '../../data/portfolio'
 
 type TechStackProps = { selected: TechCategory; onSelect: (category: TechCategory) => void }
 

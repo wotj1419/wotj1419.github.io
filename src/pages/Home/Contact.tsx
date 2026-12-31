@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react'
 import { ArrowUpRight, FileText, Mail } from 'lucide-react'
-import { profile } from '../data/portfolio'
+import { profile } from '../../data/portfolio'
 
 export function Contact({ children }: PropsWithChildren) {
   return (

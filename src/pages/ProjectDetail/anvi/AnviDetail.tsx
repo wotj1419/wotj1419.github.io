@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import type { Project } from '../data/portfolio'
-import { CodeLink, StateFlow, ProjectHeading, Screenshot } from './ProjectSections'
+import type { Project } from '../../../data/portfolio'
+import { CodeLink, StateFlow, ProjectHeading, Screenshot } from '../components/ProjectSections'
 import './anvi.css'
 
 const assets = '/assets/anvi/'

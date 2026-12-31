@@ -1,7 +1,7 @@
 import { ArrowRight, ExternalLink, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
-import { projectTechIconPaths } from '../data/assets'
-import type { Project } from '../data/portfolio'
+import { projectTechIconPaths } from '../../../data/assets'
+import type { Project } from '../../../data/portfolio'
 import './project-sections.css'
 
 const parts = {
