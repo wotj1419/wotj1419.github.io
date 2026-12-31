@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { technologyIcons } from './assets'
+import { projects } from './projects'
 import { technologies } from './technologies'
 
 describe('local asset paths', () => {
@@ -8,6 +9,10 @@ describe('local asset paths', () => {
     expect(technologies.every((technology) => technology.icon.startsWith('/assets/icons/'))).toBe(
       true,
     )
+  })
+
+  it.each(projects)('resolves every icon on the $title card', ({ technologies }) => {
+    for (const tech of technologies) expect(technologyIcons[tech]).toMatch(/^\/assets\/icons\//)
   })
 
   it('provides local icons for each project technology', () => {
