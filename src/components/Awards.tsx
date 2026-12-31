@@ -10,8 +10,8 @@ export function Awards({ onSelect }: { onSelect: SelectProject }) {
         <div>
           <h3>SSAFY 14기 공통 프로젝트 <strong>최우수상</strong></h3>
           <p><b>2026.02</b><span>|</span>ITDA · 노드 기반 AI 영상 제작 플랫폼</p>
-          <button id="itda-award" onClick={event => onSelect('itda', event.currentTarget)}>ITDA 상세 보기 →</button>
         </div>
+        <button id="itda-award" onClick={event => onSelect('itda', event.currentTarget)}>ITDA 상세 보기 →</button>
       </div>
     </section>
   )

@@ -1,48 +1,50 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { ArrowDownRight, ArrowUpRight, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { profile } from '../data/portfolio'
+import { useSectionSnap } from '../motion/useSectionSnap'
 
-const focusWords = ['직관적인 UI를', '세심한 인터랙션을', '사용자 경험을']
+const focusWords = ['사용자의 다음 행동을', '입력 오류를 알릴 시점을', '화면이 바뀌는 순간을']
 
-export function Hero() {
+type HeroProps = { still: boolean; introSkipped: boolean; onToggle: () => void }
+
+export function Hero({ still, introSkipped, onToggle }: HeroProps) {
   const [wordIndex, setWordIndex] = useState(0)
-  const reduceMotion = useReducedMotion()
+  useSectionSnap(still)
 
   useEffect(() => {
-    if (reduceMotion) return
+    if (still) return
     const timer = window.setInterval(() => setWordIndex(index => (index + 1) % focusWords.length), 3000)
     return () => window.clearInterval(timer)
-  }, [reduceMotion])
+  }, [still])
 
+  const toggleLabel = still ? '모션 켜기' : '모션 끄기'
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-layout">
-        <div className="hero-copy">
-          <div className="hero-greeting">
-            <span>안녕하세요. 저는 </span>
-            <span className="hero-word-wrap">
-              <motion.span key={wordIndex} className="hero-word"
-                initial={reduceMotion ? false : { clipPath: 'inset(0 100% 0 0)' }}
-                animate={{ clipPath: 'inset(0 0% 0 0)' }} transition={{ duration: 0.5 }}>
-                {focusWords[wordIndex]}
-              </motion.span>
-            </span>
-            <span>고민하는 프론트엔드 개발자</span>
+    <section className={'intro home-intro' + (introSkipped ? ' skip' : '')} aria-labelledby="hero-title">
+      <div className="intro-inner">
+        <div className="copy">
+          <div className="eyebrow"><i />Frontend Developer</div>
+          <div className="greeting">
+            안녕하세요. 저는 <strong key={wordIndex}>{focusWords[wordIndex]}</strong><br />
+            고민하는 프론트엔드 개발자
           </div>
-          <div className="hero-name">
-            <h1 id="hero-title">박재서입니다.</h1>
-            <strong>PARK JAESEO</strong>
-          </div>
-          <p className="hero-description">
+          <h1 id="hero-title" aria-label="박재서입니다.">
+            <span>박</span><span>재</span><span>서</span><span className="suffix">입니다</span><b>.</b>
+          </h1>
+          <div className="english">PARK JAESEO</div>
+          <p>
             영상 편집기, 근무 관리 서비스, 온라인 시험 감독 화면을 만들었습니다.<br />
             사용자가 현재 단계와 다음 행동을 한눈에 알 수 있도록 화면을 설계합니다.
           </p>
+          <div className="links">
+            <a className="primary" href="#projects">프로젝트 보기 <ArrowDownRight size={18} /></a>
+            <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17} /></a>
+            <button className="toggle-motion" onClick={onToggle} title={toggleLabel} aria-label={toggleLabel}>
+              {still ? <Play size={16} /> : <Pause size={16} />}
+            </button>
+          </div>
         </div>
-        <div className="hero-visual" data-testid="hero-visual" data-layout="centered-overlap" aria-hidden="true" />
+        <div className="art" aria-hidden="true"><canvas /></div>
       </div>
-      <motion.a className="scroll-indicator" href="#projects" animate={reduceMotion ? {} : { y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}>
-        <span>프로젝트 보기</span><span aria-hidden="true">↓</span>
-      </motion.a>
     </section>
   )
 }

@@ -1,5 +1,6 @@
+import { useRef, useState } from 'react'
 import type { Project } from '../data/portfolio'
-import { CodeLink, ProjectHeading, Screenshot } from './ProjectSections'
+import { CodeLink, StateFlow, ProjectHeading, Screenshot } from './ProjectSections'
 import './anvi.css'
 
 const assets = '/assets/anvi/'
@@ -21,13 +22,52 @@ function Demo({ file, label }: { file: 'panorama' | 'placement'; label: string }
   )
 }
 
+function SaveDemo() {
+  const [phase, setPhase] = useState<'ready' | 'saving' | 'blocked' | 'done'>('ready')
+  const nextButton = useRef<HTMLButtonElement>(null)
+  const waiting = phase === 'saving' || phase === 'blocked'
+  const message = {
+    ready: '사진 12장을 검토한 뒤 ‘다음 단계’를 눌러 보세요.',
+    saving: '저장 중… 응답이 오기 전에 ‘다음 단계’를 한 번 더 눌러 보세요.',
+    blocked: '저장 중이라 추가 요청을 막았습니다. 처음 보낸 요청만 처리합니다.',
+    done: '개별 점검에서는 완료를 안내하고, 시험 입장 중에는 다음 단계로 이동합니다.',
+  }
+  return (
+    <div className="save-demo">
+      <h4>저장 중에 다시 누르면? <small>동작 재현</small></h4>
+      <div aria-live="polite" aria-atomic="true">
+        <StateFlow steps={[
+          ['버튼 입력', phase === 'ready' ? '대기' : phase === 'blocked' ? '다시 누름' : '다음 단계'],
+          ['저장 상태', waiting ? '저장 중' : phase === 'done' ? '완료' : '검토 중'],
+          ['요청 처리', { ready: '대기', saving: '전송', blocked: '중복 차단', done: '응답 수신' }[phase]],
+        ]} />
+        <p>{message[phase]}</p>
+      </div>
+      <div className="save-actions">
+        <button ref={nextButton} onClick={() => {
+          if (phase === 'done') setPhase('ready')
+          else setPhase(waiting ? 'blocked' : 'saving')
+        }}>
+          {phase === 'done' ? '다시 체험하기' : '다음 단계'}
+        </button>
+        {phase !== 'done' && (
+          <button disabled={!waiting} onClick={() => {
+            setPhase('done')
+            nextButton.current?.focus({ preventScroll: true })
+          }}>저장 완료 재현</button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function AnviDetail({ project }: { project: Project }) {
   const [permission, saving, transition] = project.troubleshootings
   const [compose, camera, web] = project.techReasons
 
   return (
     <>
-      <section className="anvi-web">
+      <section id="anvi-tour" tabIndex={-1} className="project-tour anvi-web">
         <h3>감독관 웹에서 시험 만들기</h3>
         <Screenshot src={assets + 'exam.webp'} title="감독관 시험 생성" />
         <div className="anvi-fields">
@@ -46,10 +86,10 @@ export function AnviDetail({ project }: { project: Project }) {
         </div>
         <CodeLink href="https://github.com/wotj1419/ANVI/blob/develop/FE/src/pages/create-exam/CreateExamPage.tsx#L494-L557" label="시험 생성 요청" />
       </section>
-      <section className="anvi-app">
+      <section className="anvi-app project-story">
         <h3>응시자 앱에서 시험을 준비하는 과정</h3>
-        <p>응시자는 QR 코드로 시험을 등록하고 PIN을 입력한 뒤 기기 상태와 주변 환경을 점검합니다.</p>
-        <div className="anvi-phones">
+        <p>응시자는 Android 앱에서 QR 코드로 시험을 등록하고 PIN을 입력한 뒤 기기 상태와 주변 환경을 점검합니다.</p>
+        <div className="anvi-phones demo-panel">
           {screens.map(({ file, title, caption }, i) => (
             <figure key={file}>
               <Screenshot src={assets + file + '.webp'} title={title} />
@@ -62,7 +102,7 @@ export function AnviDetail({ project }: { project: Project }) {
       </section>
 
       <ProjectHeading title="트러블슈팅" />
-      <section>
+      <section className="project-story">
         <h3>{permission.title}</h3>
         <div className="anvi-permission">
           <figure>
@@ -76,32 +116,25 @@ export function AnviDetail({ project }: { project: Project }) {
               <li>권한 요청</li>
               <li>응답 후 재점검</li>
             </ol>
-            <p>{permission.solution}</p>
+            <p className="project-solution">{permission.solution}</p>
             <CodeLink label="권한 확인 및 재점검" href={source + 'devicecheck/ui/DeviceCheckScreen.kt#L85-L107'} />
           </div>
         </div>
       </section>
-      <section>
-        <h3>{saving.title}</h3>
+      <section className="project-story" id="anvi-case" tabIndex={-1} aria-labelledby="anvi-case-title">
+        <h3 id="anvi-case-title">{saving.title}</h3>
         <p>{saving.problem}</p>
-        <div className="anvi-saving">
+        <div className="anvi-saving demo-panel">
           <Demo file="panorama" label="360° 주변 환경 촬영 시연" />
-          <div>
-            <h4>사진 검토 후 ‘다음 단계’를 누르면</h4>
-            <ol>
-              <li><b>검토</b> 촬영한 사진 12장 확인</li>
-              <li><b>저장 중</b> ‘저장 중…’ 표시 및 추가 요청 차단</li>
-              <li><b>저장 완료</b> 개별 점검은 완료 안내, 시험 입장은 다음 단계로 이동</li>
-            </ol>
-          </div>
+          <SaveDemo />
         </div>
-        <p>{saving.solution}</p>
+        <p className="project-solution">{saving.solution}</p>
         <CodeLink label="중복 저장 방지" href={source + 'surroundings/viewmodel/EnvironmentPrecheckViewModel.kt#L26-L61'} />
       </section>
-      <section>
+      <section className="project-story">
         <h3>{transition.title}</h3>
         <p>{transition.problem}</p>
-        <div className="anvi-camera">
+        <div className="anvi-camera demo-panel">
           <figure>
             <Screenshot src={assets + 'placement.webp'} title="보조 카메라 배치 안내" />
             <figcaption>응시자와 노트북을 함께 담는 배치 예시</figcaption>
@@ -110,13 +143,13 @@ export function AnviDetail({ project }: { project: Project }) {
         </div>
         <div className="anvi-transition" role="group" aria-label="카메라 배치 완료 후 전환 조건">
           <div><span>1초 후 자동 전환</span><span>‘자세교정 완료’ 터치</span></div>
-          <b>먼저 도착한 요청</b>
-          <strong>다음 화면으로 한 번 이동</strong>
+          <b><code>completeOnce()</code></b>
+          <strong>첫 요청만 화면 전환</strong>
         </div>
-        <p>{transition.solution}</p>
+        <p className="project-solution">{transition.solution}</p>
         <CodeLink label="화면 전환" href={source + 'camerasetting/ui/CameraSettingScreen.kt#L99-L154'} />
       </section>
-      <section>
+      <section className="project-reflection">
         <ProjectHeading title="회고" />
         <h3>사전 점검과 시험 입장에서 달라지는 다음 단계</h3>
         <p>{project.retrospective}</p>

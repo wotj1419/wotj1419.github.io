@@ -1,4 +1,4 @@
-import { ExternalLink, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
+import { ArrowRight, ExternalLink, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { projectTechIconPaths } from '../data/assets'
 import type { Project } from '../data/portfolio'
@@ -17,6 +17,21 @@ export function ProjectHeading({ title }: { title: keyof typeof parts }) {
     <h2 className="project-part">
       <span aria-hidden="true">{parts[title]}</span>{title}
     </h2>
+  )
+}
+
+type FlowStep = [label: string, value: string]
+
+export function StateFlow({ steps }: { steps: [FlowStep, FlowStep, FlowStep] }) {
+  return (
+    <dl className="state-flow">
+      {steps.map(([label, value], index) => (
+        <div key={label}>
+          <dt>{index > 0 && <ArrowRight aria-hidden="true" size={15} />}{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 

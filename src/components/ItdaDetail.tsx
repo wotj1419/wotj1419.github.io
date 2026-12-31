@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import type { Project } from '../data/portfolio'
-import { CodeLink, ProjectHeading, Screenshot } from './ProjectSections'
+import { CodeLink, StateFlow, ProjectHeading, Screenshot } from './ProjectSections'
 import './itda.css'
+
+const editorImage = '/assets/itda/editor.png'
 
 const areas = [
   { label: '원본 이미지', x: 35, y: 22, centerX: 45 },
@@ -19,13 +21,13 @@ function EditorTour({ project }: { project: Project }) {
     project.features[2],
   ]
   return (
-    <section aria-label="씬 편집기 둘러보기" className="itda-tour">
+    <section id="itda-tour" tabIndex={-1} aria-label="씬 편집기 둘러보기" className="itda-tour project-tour">
       <div className="itda-row">
         <h3>Vue Flow 씬 편집기</h3>
-        <Screenshot title="씬 편집기" src="/assets/itda/editor.png" focusArea={areas[selected]} />
+        <Screenshot title="씬 편집기" src={editorImage} focusArea={areas[selected]} />
       </div>
       <div className="itda-canvas">
-        <img src="/assets/itda/editor.png" width="1558" height="763" alt="원본 이미지에서 여러 샷과 영상으로 이어지는 씬 편집기 전체 화면" />
+        <img src={editorImage} width="1558" height="763" alt="원본 이미지에서 여러 샷과 영상으로 이어지는 씬 편집기 전체 화면" />
         {areas.map(({ label, x, y }, i) => (
           <button key={label} className="itda-pin" style={{ left: x + '%', top: y + '%' }}
             aria-label={label + ' 위치'} aria-pressed={selected === i} onClick={() => select(i)}>{i + 1}</button>
@@ -55,7 +57,7 @@ function ClipSequence() {
   const step = steps[index]
   return (
     <div className="itda-sequence">
-      <img width="612" height="508" src={'/assets/itda/' + step.image + '.webp'} alt={step.label + ' 화면'} loading="lazy" />
+      <img key={step.image} width="612" height="508" src={'/assets/itda/' + step.image + '.webp'} alt={step.label + ' 화면'} loading="lazy" />
       <div>
         <strong>샘플 영상 두 개로 확인한 동작</strong>
         <div className="itda-steps">
@@ -66,10 +68,11 @@ function ClipSequence() {
           ))}
         </div>
         <div aria-live="polite" aria-atomic="true">
-          <dl className="itda-clips">
-            <div><dt>미리보기</dt><dd>영상 {step.preview}</dd></div>
-            <div><dt>타임라인</dt><dd>영상 {step.timeline}</dd></div>
-          </dl>
+          <StateFlow steps={[
+            ['미리보기', '영상 ' + step.preview],
+            ['확정 여부', step.preview !== step.timeline ? '미확정' : '확정'],
+            ['타임라인', '영상 ' + step.timeline],
+          ]} />
           <p>{step.caption}</p>
         </div>
       </div>
@@ -100,7 +103,7 @@ export function ItdaDetail({ project }: { project: Project }) {
     <>
       <EditorTour project={project} />
       <ProjectHeading title="트러블슈팅" />
-      <section className="itda-story">
+      <section className="project-story">
         <h3>어떤 영상이 아직 생성 중일까?</h3>
         <p>{generation.problem}</p>
         <div className="itda-generation">
@@ -119,16 +122,16 @@ export function ItdaDetail({ project }: { project: Project }) {
             ))}
           </div>
         </div>
-        <p>{generation.solution} {project.techReasons[1].name}로 {project.techReasons[1].reason}</p>
+        <p className="project-solution">{generation.solution} {project.techReasons[1].name}로 {project.techReasons[1].reason}</p>
       </section>
-      <section className="itda-story">
-        <h3>다른 후보를 재생해도 기존 편집은 그대로</h3>
+      <section className="project-story" id="itda-case" tabIndex={-1} aria-labelledby="itda-case-title">
+        <h3 id="itda-case-title">다른 후보를 재생해도 기존 편집은 그대로</h3>
         <p>{timeline.problem}</p>
         <ClipSequence />
-        <p>{project.techReasons[2].reason} {timeline.solution}</p>
+        <p className="project-solution">{project.techReasons[2].reason} {timeline.solution}</p>
         <CodeLink href="https://github.com/wotj1419/ITDA/blob/develop/itda-frontend/src/components/scene-editor/nodes/VideoNode.vue#L184-L264" label="영상 미리보기" />
       </section>
-      <section className="itda-story">
+      <section className="project-story">
         <small>2026년 7월 · 팀 프로젝트 종료 후 개인 개선</small>
         <h3>첫 화면에 필요한 파일부터 불러오기</h3>
         <p>{landing.problem}</p>
@@ -140,10 +143,11 @@ export function ItdaDetail({ project }: { project: Project }) {
           <div>
             <Metric label="초기 전송량" before={8.48} after={0.70} unit=" MiB" difference="약 91.8% 감소" />
             <Metric label="첫 콘텐츠 표시 시간 (FCP)" before={4.87} after={3.22} unit="초" difference="1.65초 단축" />
+            <p className="metric-note">가장 큰 콘텐츠가 표시되는 시간(LCP)은 5.11초에서 5.47초로 0.36초 늘었습니다.</p>
             <p>Chrome Lighthouse 13.2.0 · 모바일 모드 · 개선 전후 비교</p>
           </div>
         </div>
-        <p>{landing.solution}</p>
+        <p className="project-solution">{landing.solution}</p>
         <details className="itda-report">
           <summary>측정 조건과 추가 지표 보기</summary>
           <p>Vercel에 배포한 기존 랜딩 페이지와 개선한 Preview 페이지의 첫 방문을 Lighthouse 모바일 모드로 비교했습니다. 로그인과 편집기 진입은 측정에서 제외했습니다.</p>
@@ -152,10 +156,9 @@ export function ItdaDetail({ project }: { project: Project }) {
             <div><dt>모바일 성능 점수</dt><dd>69 → 73</dd></div>
             <div><dt>최대 콘텐츠 표시 시간(LCP)</dt><dd>5.11초 → 5.47초</dd></div>
           </dl>
-          <p>첫 콘텐츠는 1.65초 빨리 표시됐지만 가장 큰 콘텐츠가 나타나는 시점은 0.36초 늦어졌습니다.</p>
         </details>
       </section>
-      <section className="itda-story">
+      <section className="project-reflection">
         <ProjectHeading title="회고" />
         <h3>편집 결과가 바뀌는 순간을 정하는 일</h3>
         <p>{project.retrospective}</p>

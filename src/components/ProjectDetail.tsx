@@ -1,20 +1,71 @@
 import { useEffect, useRef } from 'react'
-import { ArrowLeft, PanelsTopLeft, Trophy, X } from 'lucide-react'
+import { ArrowDownRight, ArrowLeft, CalendarDays, PanelsTopLeft, Trophy, Users, X } from 'lucide-react'
 import { ProjectHeading, ProjectStack } from './ProjectSections'
 import { AnviDetail } from './AnviDetail'
 import type { Project } from '../data/portfolio'
 import { ItdaDetail } from './ItdaDetail'
 import { AlmangDetail } from './AlmangDetail'
+import './project-blueprint.css'
 
-const extraTech: Record<string, string[]> = {
-  itda: ['Vue Flow'],
-  almang: ['TanStack Query', 'Axios'],
-  anvi: ['Jetpack Compose', 'CameraX'],
+const views = {
+  itda: {
+    Detail: ItdaDetail, tech: ['Vue Flow'], image: '/assets/itda/editor.png',
+    width: 1558, height: 763, toolbar: 'ITDA / SCENE EDITOR', action: '씬 편집기 둘러보기',
+    shortcut: '미리보기와 확정 비교',
+  },
+  almang: {
+    Detail: AlmangDetail, tech: ['TanStack Query', 'Axios'], image: '/assets/almang/auction.png',
+    width: 900, height: 926, toolbar: '점주 / 직원', action: '대타 경매 둘러보기',
+    shortcut: '시급 입력 4단계 체험',
+  },
+  anvi: {
+    Detail: AnviDetail, tech: ['Jetpack Compose', 'CameraX'], image: '/assets/anvi/exam.webp',
+    width: 1036, height: 546, toolbar: 'ANVI / WEB + APP', action: '시험 생성과 응시 준비 둘러보기',
+    shortcut: '중복 저장 방지 과정',
+  },
 }
 
-type ProjectDetailProps = { project: Project; onClose: () => void }
+function ProjectCover({ id, still }: { id: keyof typeof views; still: boolean }) {
+  const view = views[id]
+  const target = id + '-tour'
+  const story = id + '-case'
+  function jumpTo(target: string) {
+    const tour = document.getElementById(target)
+    tour?.focus({ preventScroll: true })
+    tour?.scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' })
+  }
 
-export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
+  return (
+    <div className="cover-panel">
+      <button className="project-cover" aria-controls={target} onClick={() => jumpTo(target)}>
+        <span className="cover-window">
+          <span className="cover-toolbar" aria-hidden="true"><i />{view.toolbar}</span>
+          <img src={view.image} width={view.width} height={view.height} alt="" />
+          {id === 'anvi' && (
+            <img className="anvi-cover-phone" src="/assets/anvi/device.webp" width="296" height="640" alt="" />
+          )}
+        </span>
+        <span className="cover-jump">{view.action} <ArrowDownRight size={17} /></span>
+      </button>
+      <button className="case-jump" aria-controls={story} onClick={() => jumpTo(story)}>
+        {view.shortcut} <ArrowDownRight size={17} />
+      </button>
+    </div>
+  )
+}
+
+// Chromium's native play button can keep Escape inside its shadow tree.
+// Move focus back to the video itself without scrolling or replacing its controls.
+function focusPlayingVideo(event: React.SyntheticEvent) {
+  const video = event.target
+  if (video instanceof HTMLVideoElement && document.activeElement === video && !document.fullscreenElement) {
+    video.focus({ preventScroll: true })
+  }
+}
+
+type ProjectDetailProps = { project: Project; onClose: () => void; onList: () => void; still: boolean }
+
+export function ProjectDetail({ project, onClose, onList, still }: ProjectDetailProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -26,6 +77,8 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (dialogRef.current?.querySelector('dialog[open]')) return
       if (event.key === 'Escape') {
+        if (event.repeat || document.fullscreenElement || event.defaultPrevented) return
+        event.preventDefault()
         onClose()
         return
       }
@@ -56,37 +109,44 @@ export function ProjectDetail({ project, onClose }: ProjectDetailProps) {
       }
     }
 
-    document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('keydown', handleKeyDown, true)
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('keydown', handleKeyDown, true)
       document.body.style.overflow = previousBodyOverflow
     }
   }, [onClose])
 
-  const Detail = project.id === 'itda' ? ItdaDetail : project.id === 'almang' ? AlmangDetail : AnviDetail
+  const id = project.id as keyof typeof views
+  const { Detail, tech } = views[id]
   return (
-    <div ref={dialogRef} className="project-detail" role="dialog" aria-modal="true" aria-label={project.title + ' 프로젝트 상세'}>
-      <main className={'project-page ' + project.id}>
+    <div ref={dialogRef} className="project-detail scene-hybrid"
+      onPlayCapture={focusPlayingVideo} onPauseCapture={focusPlayingVideo}
+      data-motion={!still ? 'on' : undefined}
+      role="dialog" aria-modal="true" aria-label={project.title + ' 프로젝트 상세'}>
+      <div className="paper" aria-hidden="true" />
+      <main className={'project-page blueprint-page ' + project.id}>
         <div className="project-bar">
           <strong><PanelsTopLeft size={18} />{project.role}</strong>
           <button ref={closeButtonRef} onClick={onClose} aria-label="프로젝트 상세 닫기"><X /></button>
         </div>
         <header>
-          <h1>{project.title}<span>{project.subtitle}</span></h1>
+          <h1><b>{project.title}<i aria-hidden="true">.</i></b><span>{project.subtitle}</span></h1>
+          <ProjectCover id={id} still={still} />
           <ProjectHeading title="프로젝트 개요" />
           <p>{project.intro}</p>
           <p className="project-work">{project.work}</p>
           <div className="project-meta">
-            <span>{project.period}</span><span>{project.team}</span>
+            <span><CalendarDays size={16} />{project.period}</span>
+            <span><Users size={16} />{project.team}</span>
             {project.award && <strong><Trophy size={16} />{project.award}</strong>}
           </div>
         </header>
-        <ProjectStack project={project} additional={extraTech[project.id]} />
+        <ProjectStack project={project} additional={tech} />
         <ProjectHeading title="주요 구현" />
         <Detail project={project} />
         <footer>
-          <button className="project-return" onClick={onClose}><ArrowLeft size={16} />프로젝트 목록으로</button>
+          <button className="project-return" onClick={onList}><ArrowLeft size={16} />프로젝트 목록으로</button>
         </footer>
       </main>
     </div>

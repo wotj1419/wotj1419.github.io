@@ -1,7 +1,13 @@
-@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/inter-variable.woff2') format('woff2'); }
 @font-face { font-family: Pretendard; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/pretendard-variable.woff2') format('woff2'); }
 
-:root { color: #111827; background: #fff; font-family: Inter, Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; }
+:root {
+  --font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #111827;
+  background: #fff;
+  font-family: var(--font-family);
+  font-size: 16px;
+}
+code { font-family: inherit; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; }
@@ -9,28 +15,10 @@ button, a { font: inherit; }
 button { border: 0; }
 a { color: inherit; text-decoration: none; }
 
-.site-header { position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; width: min(100% - 40px, 1120px); margin: 0 auto; padding: 24px 0 18px; border-bottom: 1px solid #f3f4f6; background: #ffffffd9; backdrop-filter: blur(8px); }
-.logo { color: #00693e; font-weight: 800; }
 nav { display: flex; gap: 24px; color: #526173; font-size: .84rem; font-weight: 800; }
 nav a:hover { color: #14532d; }
 
-.hero { position: relative; display: flex; min-height: 100vh; align-items: center; padding: 96px 20px 110px; overflow: hidden; }
-.hero-layout { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 1120px); min-height: 360px; margin: 0 auto; align-items: center; }
-.hero-copy { min-width: 0; position: relative; z-index: 1; text-align: center; transform: translateY(-80px); }
-.hero-greeting { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-bottom: 20px; color: #6b7280; font-size: 1.5rem; font-weight: 600; }
-.hero-greeting > span { white-space: nowrap; }
-.hero-word-wrap { display: inline-flex; align-items: center; }
-.hero-word { display: inline-block; overflow: hidden; margin: 0 8px; color: #00693e; font-weight: 800; vertical-align: bottom; white-space: nowrap; }
-.hero-name { display: flex; flex-direction: column; align-items: center; margin-bottom: 40px; }
-.hero h1 { margin: 0 0 10px; color: #111827; font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; }
-.hero-name strong { color: #9ca3af; font-size: 1.5rem; font-weight: 600; letter-spacing: .25em; }
-.hero-description { margin: 0; color: #4b5563; font-size: 1.15rem; font-weight: 500; line-height: 1.8; }
-.hero-visual { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
-.scroll-indicator { position: absolute; bottom: 82px; left: 50%; display: flex; width: 120px; flex-direction: column; align-items: center; margin-left: -60px; padding: 0; color: #00693e; background: transparent; cursor: pointer; font-size: .85rem; font-weight: 600; }
-.scroll-indicator span:last-child { margin-top: 5px; font-size: 1.2rem; }
-@keyframes bracket-float { 50% { transform: translate(-50%, calc(-50% - 14px)) rotate(2deg); } }
-
-.section { width: min(100% - 40px, 920px); margin: 0 auto; padding: 72px 0; }
+.section, .awards { --section-padding: 72px; width: min(100% - 40px, 920px); margin: 0 auto; padding: var(--section-padding) 0; }
 .section-heading { margin-bottom: 32px; }
 .section-heading > span, .tech-heading > span, .projects-heading > span, .awards-heading > span { display: inline-block; margin-bottom: 10px; color: #00693e; font-size: .78rem; font-weight: 900; letter-spacing: 0; }
 .section-heading h2, .tech-heading h2, .projects-heading h2, .awards-heading h2 { margin: 0; color: #111827; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; letter-spacing: 0; }
@@ -107,18 +95,16 @@ nav a:hover { color: #14532d; }
 .project-tech-icons img { width: 38px; height: 38px; padding: 7px; border: 1px solid #f3f4f6; border-radius: 8px; background: #fff; box-shadow: 0 2px 8px #0000000f; object-fit: contain; }
 .detail-button { margin-top: auto; padding: 14px 28px; border-radius: 10px; color: #fff; background: #111827; cursor: pointer; font-size: 1rem; font-weight: 600; transition: background-color .2s; }.detail-button:hover { background: #374151; }
 
-.awards { width: min(100% - 40px, 920px); margin: 0 auto; padding: 72px 0; }
 .awards-heading { margin-bottom: 32px; }.award-card { display: flex; align-items: flex-start; gap: 18px; width: min(100%, 450px); padding: 26px; border: 1px solid #e6ebf1; border-radius: 8px; background: #fff; box-shadow: 0 18px 45px #141e2d0d; }.award-card svg { flex: none; color: #00693e; }.award-card h3 { margin: 0 0 8px; color: #172033; }.award-card h3 strong { color: #00693e; }.award-card p { margin: 0; color: #657487; line-height: 1.75; }.award-card p b { color: #00693e; }.award-card p span { margin: 0 10px; color: #ccd3dc; }
 .contact { width: min(100% - 40px, 920px); margin: 0 auto; padding: 56px 0 80px; border-top: 1px solid #e8edf2; }.contact h2 { margin: 0 0 22px; }.contact div { display: flex; flex-wrap: wrap; gap: 18px 26px; }.contact a { display: flex; align-items: center; gap: 8px; color: #5f6f83; font-size: .9rem; font-weight: 700; }
 
 .project-detail { position: fixed; z-index: 9999; inset: 0; overflow-y: auto; padding: 40px 20px; background: #000000d9; }
 
 #home, #tech, #projects, #experience, #contact { scroll-margin-top: 62px; }
-.hero-description, .projects-heading, .tech-heading, .timeline-item, .award-card {
+.projects-heading, .tech-heading, .timeline-item, .award-card {
   word-break: keep-all;
   text-wrap: pretty;
 }
-.hero-description { text-wrap: balance; }
 .project-info { min-width: 0; word-break: keep-all; }
 .project-highlight { margin: -10px 0 24px; padding-left: 12px; border-left: 3px solid #a8d7bf; line-height: 1.5; font-size: .82rem; }
 .project-highlight strong { display: block; margin-top: 2px; color: #00693e; font-size: .97rem; word-break: keep-all; }
@@ -130,22 +116,12 @@ nav a:hover { color: #14532d; }
   .project-image-button { flex-basis: 48%; }
 }
 @media (max-width: 760px) {
-  .site-header { width: calc(100% - 28px); gap: 18px; }
   nav { flex-wrap: wrap; justify-content: flex-end; gap: 10px 16px; }
-  .hero-layout { grid-template-columns: minmax(0, 1fr); }
-  .hero-visual { display: none; }
-  .scroll-indicator { bottom: 56px; }
-  .section, .awards, .contact { width: calc(100% - 28px); padding: 52px 0; }
+  .section, .awards, .contact { --section-padding: 52px; width: calc(100% - 28px); padding: var(--section-padding) 0; }
   .timeline-item { grid-template-columns: minmax(0, 1fr); }
   .project-card { flex-direction: column; align-items: stretch; }
   .project-list { gap: 35px; }
   .projects { padding: 70px 20px; }
-  .hero { min-height: calc(100svh - 62px); padding: 80px 18px 116px; }
-  .hero-copy { transform: none; }
-  .hero-greeting { font-size: 1.1rem; line-height: 1.65; }
-  .hero-greeting > span:last-child { flex-basis: 100%; }
-  .hero-name strong { font-size: 1.15rem; }
-  .hero-description { font-size: 1rem; max-width: 32em; margin: auto; }
   .projects-heading { margin-bottom: 38px; }
   .projects-heading p { line-height: 1.6; }
   .project-description { font-size: 1rem; }
@@ -161,11 +137,7 @@ nav a:hover { color: #14532d; }
   .tabs button { font-size: .84rem; padding: 10px 12px; }
 }
 @media (max-width: 480px) {
-  .site-header { width: calc(100% - 24px); align-items: center; gap: 8px; }
   nav { gap: 10px; font-size: clamp(.68rem, 3.2vw, .82rem); }
-  .hero h1 { font-size: clamp(2.8rem, 14vw, 3.5rem); }
-  .hero-greeting { font-size: clamp(.95rem, 4.4vw, 1.1rem); }
-  .hero-description { font-size: .96rem; }
   .tabs { display: grid; grid-template-columns: .7fr 1fr 1fr; width: 100%; border-radius: 22px; }
   .tabs button:first-child { grid-row: span 2; border-radius: 18px; }
   .tabs button { padding-inline: 4px; }
@@ -182,4 +154,4 @@ nav a:hover { color: #14532d; }
   .project-card { padding: 16px; }
   .detail-button { padding-inline: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .hero-brackets, .scroll-indicator { animation: none !important; } * { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

@@ -1,37 +1,44 @@
 import { useState } from 'react'
 import { ArrowRight, CalendarDays, Hourglass } from 'lucide-react'
 import type { Project } from '../data/portfolio'
-import { CodeLink, ProjectHeading, Screenshot } from './ProjectSections'
+import { CodeLink, StateFlow, ProjectHeading, Screenshot } from './ProjectSections'
 import './almang.css'
 
 const assets = '/assets/almang/'
 const source = 'https://github.com/wotj1419/almaengi/blob/develop/fe/src/'
 const bids = [
-  { image: 'typing', label: '입력 중', amount: '1,200원', text: '네 자리까지 입력한 상태입니다. 경고는 보류하고 입찰 버튼은 비활성화합니다.' },
-  { image: 'limit', label: '상한 초과', amount: '16,000원', text: '상한인 12,384원을 넘기면 입력란 아래에 이유를 알리고 입찰을 막습니다.' },
-  { image: 'valid', label: '금액 수정', amount: '12,000원', text: '허용 범위에 들어오면 경고가 사라지고 입찰 버튼이 연두색으로 바뀝니다.' },
-  { image: 'received', label: '접수 완료', amount: '목록 복귀', text: '입찰에 성공하면 경매 목록으로 돌아가 화면 아래에 접수 안내를 표시합니다.' },
+  { image: 'typing', label: '입력 중', status: '입력 중', amount: '1,200원', text: '네 자리까지 입력한 상태입니다. 경고는 보류하고 입찰 버튼은 비활성화합니다.' },
+  { image: 'limit', label: '상한 초과', status: '불가', amount: '16,000원', text: '상한인 12,384원을 넘기면 입력란 아래에 이유를 알리고 입찰을 막습니다.' },
+  { image: 'valid', label: '금액 수정', status: '가능', amount: '12,000원', text: '허용 범위에 들어오면 경고가 사라지고 입찰 버튼이 연두색으로 바뀝니다.' },
+  { image: 'received', label: '접수 완료', status: '접수 완료', amount: '12,000원', text: '입찰에 성공하면 경매 목록으로 돌아가 화면 아래에 접수 안내를 표시합니다.' },
 ]
 
 function BidWalkthrough() {
   const [selected, select] = useState(0)
   const current = bids[selected]
   return (
-    <div className="alm-demo">
-      <Screenshot src={assets + current.image + '.png'} title={current.label} className={'alm-' + current.image} />
+    <div className="alm-demo demo-panel">
+      <Screenshot key={current.image} src={assets + current.image + '.png'} title={current.label} className={'alm-' + current.image} />
       <div className="alm-demo-content">
         <div className="alm-demo-intro">
           <h4>프로토타입 검증 · 시급 10,320~12,384원</h4>
           <p>16,000원으로 입찰을 시도한 뒤 12,000원으로 수정해 접수까지 확인했습니다.</p>
         </div>
         <div className="alm-steps" role="group" aria-label="희망 시급 입력 단계">
-          {bids.map(({ label, amount }, index) => (
+          {bids.map(({ label, amount, image }, index) => (
             <button key={label} onClick={() => select(index)} aria-pressed={selected === index}>
-              <span>{index + 1}. {label}</span><strong>{amount}</strong>
+              <span>{index + 1}. {label}</span><strong>{image === 'received' ? '목록 복귀' : amount}</strong>
             </button>
           ))}
         </div>
-        <p className="alm-caption" aria-live="polite">{current.text}</p>
+        <div aria-live="polite" aria-atomic="true">
+          <StateFlow steps={[
+            ['점주 상한', '12,384원'],
+            ['직원 제안', current.amount],
+            ['입찰', current.status],
+          ]} />
+          <p className="alm-caption">{current.text}</p>
+        </div>
       </div>
     </div>
   )
@@ -42,8 +49,8 @@ export function AlmangDetail({ project }: { project: Project }) {
   const [react, zustand, query, axios] = project.techReasons
   return (
     <>
-      <section className="alm-auction">
-        <figure>
+      <section id="almang-tour" tabIndex={-1} className="project-tour alm-auction">
+        <figure className="demo-panel">
           <div className="alm-labels"><strong>점주 · 공고 등록</strong><strong>직원 · 입찰</strong></div>
           <video controls muted playsInline preload="none" aria-label="점주와 직원의 대타 경매 시연"
             poster={assets + 'auction.png'} src={assets + 'auction.mp4'} />
@@ -59,10 +66,10 @@ export function AlmangDetail({ project }: { project: Project }) {
           <p className="alm-note"><strong>{react.name}</strong> 역할별로 컴포넌트를 나누고, 공고 조건과 입찰 정보의 타입을 정의해 경매 API를 연결했습니다.</p>
         </div>
       </section>
-      <section>
+      <section className="project-story">
         <h3>매장을 바꿔도 근무표가 섞이지 않도록</h3>
         <div className="alm-staff">
-          <div className="alm-pair">
+          <div className="alm-pair demo-panel">
             <figure>
               <Screenshot src={assets + 'home.png'} title="점주 홈" alt="점주 홈" className="alm-home" />
               <figcaption>점주 홈 · 매장 근무 현황</figcaption>
@@ -81,14 +88,14 @@ export function AlmangDetail({ project }: { project: Project }) {
         </div>
       </section>
       <ProjectHeading title="트러블슈팅" />
-      <section>
-        <h3>시급을 입력하는 도중에도 오류를 보여 줘야 할까?</h3>
+      <section className="project-story" id="almang-case" tabIndex={-1} aria-labelledby="almang-case-title">
+        <h3 id="almang-case-title">시급을 입력하는 도중에도 오류를 보여 줘야 할까?</h3>
         <p>{wage.problem}</p>
         <BidWalkthrough />
-        <p>{wage.solution}</p>
+        <p className="project-solution">{wage.solution}</p>
         <CodeLink href={source + 'features/auction/pages/EmployeeAuctionDetailPage.tsx#L63-L118'} label="입력 검증" />
       </section>
-      <section>
+      <section className="project-story">
         <h3>승인을 기다리는 중일까, 배정된 근무가 없을까?</h3>
         <p>{approval.problem}</p>
         <div className="alm-approval" role="group" aria-label="가입 상태별 직원 화면 비교">
@@ -112,9 +119,9 @@ export function AlmangDetail({ project }: { project: Project }) {
           </figure>
         </div>
         <small className="alm-capture-note">테스트 데이터로 재현한 직원 화면</small>
-        <p>{approval.solution}</p>
+        <p className="project-solution">{approval.solution}</p>
       </section>
-      <section>
+      <section className="project-story">
         <h3>비밀번호를 바로 고칠 수 있도록</h3>
         <p>{login.problem}</p>
         <div className="alm-flow" aria-label="로그인 실패 처리 전후" role="group">
@@ -127,10 +134,10 @@ export function AlmangDetail({ project }: { project: Project }) {
             </div>
           ))}
         </div>
-        <p>{axios.name} 응답 인터셉터에서 {login.solution}</p>
+        <p className="project-solution">{axios.name} 응답 인터셉터에서 {login.solution}</p>
         <CodeLink href={source + 'api/instance.ts#L56-L69'} label="로그인 예외 처리" />
       </section>
-      <section>
+      <section className="project-reflection">
         <ProjectHeading title="회고" />
         <h3>화면을 나눠 맡기 전에 정한 것</h3>
         <p>{project.retrospective}</p>

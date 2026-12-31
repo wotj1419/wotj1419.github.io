@@ -63,7 +63,7 @@ export const awards = [{ title: 'SSAFY 공통 프로젝트 최우수상', date: 
 
 export const projects: Project[] = [
   {
-    id: 'itda', title: 'ITDA', badge: 'Frontend', period: '2026.01 ~ 2026.02', subtitle: '노드 기반 AI 영상 제작 플랫폼', award: 'SSAFY 공통 프로젝트 최우수상', heroImage: '/assets/project-itda.webp', imageWidth: 2005, imageHeight: 1040, team: '총 6명 · 프론트엔드 2명',
+    id: 'itda', title: 'ITDA', badge: 'Frontend · UI 기획', period: '2026.01 ~ 2026.02', subtitle: '노드 기반 AI 영상 제작 플랫폼', award: 'SSAFY 공통 프로젝트 최우수상', heroImage: '/assets/project-itda.webp', imageWidth: 2005, imageHeight: 1040, team: '총 6명 · 프론트엔드 2명',
     description: 'Vue Flow로 장면별 영상 생성 상태를 보여 주는 편집기를 구현했습니다. 여러 후보를 미리 봐도 사용자가 확정할 때까지 타임라인의 기존 클립이 유지됩니다.',
     highlight: '모바일 랜딩 페이지 초기 전송량 약 91.8% 감소',
     role: '프론트엔드 개발 · UI 기획',
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     id: 'almang', title: '알맹이', badge: 'Frontend Lead', period: '2026.02 ~ 2026.03', subtitle: '소상공인 근태·급여 관리 서비스', heroImage: '/assets/project-almang.webp', imageWidth: 2880, imageHeight: 1601, team: '총 6명 · 프론트엔드 3명',
     description: '프론트엔드 3인 팀을 이끌며 첫 버전의 기능 범위와 개발 순서를 정했습니다. 점주가 정한 시급 범위 안에서 직원이 입찰하는 대타 경매와 근무 일정 화면을 구현했습니다.',
     role: '프론트엔드 파트 팀장',
-    work: '프론트엔드 3인 팀을 이끌며 와이어프레임을 바탕으로 첫 버전에 넣을 기능과 개발 순서를 정했습니다. 대타 경매와 직원·근무 일정 관리 화면을 구현했습니다.',
+    work: '프론트엔드 3인 팀을 이끌며 와이어프레임에서 첫 버전에 필요한 기능을 추렸습니다. 기능 간 의존성에 따라 개발 순서를 정하고, 팀원들이 다루고 싶은 기술을 고려해 역할을 나눴습니다. 저는 대타 경매와 직원·근무 일정 관리 화면을 구현했습니다.',
     intro: '매장에 결원이 생기면 점주가 근무 시간과 시급 범위를 정해 대타를 모집하고, 직원은 희망 시급을 제안합니다. 같은 앱에서 QR 코드로 출퇴근을 기록하고 급여명세서와 전자 근로계약서도 확인할 수 있습니다.',
     tech: ['ReactJS', 'Zustand', 'TailwindCSS', 'TypeScript'],
     features: [
@@ -157,12 +157,12 @@ export const projects: Project[] = [
         solution: '점검에 실패한 항목을 확인해 블루투스 연결 권한이 필요할 때만 요청하고, 응시자가 응답하면 기기 상태를 다시 점검하도록 했습니다.',
       },
       {
-        title: '점검 결과를 저장하는 동안 중복 요청 막기',
+        title: '점검 결과의 중복 저장 방지',
         problem: '주변 환경 사진을 검토한 뒤 저장이 끝나기 전에 ‘다음 단계’를 다시 누르면 같은 결과가 여러 번 전송될 수 있었습니다.',
         solution: 'ViewModel의 isSaving 값으로 저장 진행 여부를 관리했습니다. 저장이 끝나기 전까지 같은 요청을 차단하고 화면에 진행 상태를 표시했습니다.',
       },
       {
-        title: '자동 전환과 배너 터치가 겹쳐도 한 번만 이동하기',
+        title: '자동 전환과 터치가 겹칠 때',
         problem: '카메라 배치를 마치면 ‘자세교정 완료’ 배너가 나타납니다. 응시자가 배너를 누르는 순간 자동 전환이 시작되면 다음 화면이 두 번 열릴 수 있었습니다.',
         solution: '배치 완료 1초 뒤의 자동 전환과 배너 터치를 하나의 completeOnce 함수로 처리했습니다. 첫 요청에만 화면을 전환하고, 점검을 다시 시작하면 전환 여부를 초기화했습니다.',
       },
