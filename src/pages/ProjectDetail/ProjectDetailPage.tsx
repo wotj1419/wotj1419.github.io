@@ -102,6 +102,14 @@ function ProjectCover({ id, still }: { id: ProjectId; still: boolean }) {
   )
 }
 
+function handleVideoPlay(event: React.SyntheticEvent<HTMLDivElement>) {
+  if (!(event.target instanceof HTMLVideoElement)) return
+  for (const video of event.currentTarget.querySelectorAll('video')) {
+    if (video !== event.target && !video.paused) video.pause()
+  }
+  focusPlayingVideo(event)
+}
+
 // Chromium's native play button can keep Escape inside its shadow tree.
 // Move focus back to the video itself without scrolling or replacing its controls.
 function focusPlayingVideo(event: React.SyntheticEvent) {
@@ -188,7 +196,7 @@ export function ProjectDetailPage({ project, onClose, onList, still }: ProjectDe
     <div
       ref={dialogRef}
       className="project-detail scene-hybrid"
-      onPlayCapture={focusPlayingVideo}
+      onPlayCapture={handleVideoPlay}
       onPauseCapture={focusPlayingVideo}
       data-motion={!still ? 'on' : undefined}
       role="dialog"

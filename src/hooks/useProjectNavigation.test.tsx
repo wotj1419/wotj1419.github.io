@@ -36,6 +36,29 @@ describe('project navigation and focus', () => {
     expect(screen.getByRole('button', { name: 'Backend', pressed: true })).toBeVisible()
   })
 
+  it('keeps the saved snap when the preview is already below the mobile header', async () => {
+    const original = HTMLElement.prototype.scrollIntoView
+    const scroll = vi.fn()
+    HTMLElement.prototype.scrollIntoView = scroll
+    try {
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: HTMLElement,
+      ) {
+        if (this.matches('.mast')) return new DOMRect(0, 0, 390, 32)
+        return new DOMRect(20, 73, 330, 167)
+      })
+      render(<App />)
+      const button = { name: 'ITDA 프로젝트 미리보기 열기' }
+      fireEvent.click(screen.getByRole('button', button))
+      fireEvent.click(screen.getByRole('button', { name: '프로젝트 상세 닫기' }))
+      await waitFor(() => expect(screen.getByRole('button', button)).toHaveFocus())
+      expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 420, behavior: 'instant' })
+      expect(scroll).not.toHaveBeenCalled()
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original
+    }
+  })
+
   it('restores the ANVI trigger instead of the portrait scroll position after rotation', async () => {
     const scroll = vi.fn()
     const original = HTMLElement.prototype.scrollIntoView
@@ -129,6 +152,25 @@ describe('project navigation and focus', () => {
     await userEvent.tab()
     expect(trigger).not.toHaveAttribute('data-return-focus')
     expect(screen.getAllByRole('button', { name: '프로젝트 자세히 보기 →' })[2]).toHaveFocus()
+  })
+
+  it('pauses the other ANVI demo without restarting it or pausing the new video', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'ANVI 프로젝트 미리보기 열기' }))
+    const panorama = screen.getByLabelText<HTMLVideoElement>('360° 주변 환경 촬영 시연')
+    const placement = screen.getByLabelText<HTMLVideoElement>('카메라 위치 조정과 완료 표시')
+    const pausePanorama = vi.spyOn(panorama, 'pause').mockImplementation(() => {})
+    const pausePlacement = vi.spyOn(placement, 'pause').mockImplementation(() => {})
+    vi.spyOn(panorama, 'paused', 'get').mockReturnValue(false)
+    vi.spyOn(placement, 'paused', 'get').mockReturnValue(false)
+    panorama.currentTime = 2
+    fireEvent.play(placement)
+    expect(pausePanorama).toHaveBeenCalledOnce()
+    expect(panorama.currentTime).toBe(2)
+    expect(pausePlacement).not.toHaveBeenCalled()
+    fireEvent.play(panorama)
+    expect(pausePlacement).toHaveBeenCalledOnce()
+    expect(pausePanorama).toHaveBeenCalledOnce()
   })
 
   it('returns focus from media controls on playback changes without stealing it from another control', () => {

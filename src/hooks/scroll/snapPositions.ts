@@ -14,6 +14,7 @@ export function readingRange(start: number, bottom: number): SnapRange {
 export function createSnapRangeCalculator() {
   const hero = document.querySelector<HTMLElement>('.home-intro')
   const projects = document.getElementById('projects')
+  const projectsHeading = projects?.querySelector<HTMLElement>('.projects-heading')
   const list = projects?.querySelector<HTMLElement>('.project-list')
   const headerElement = document.querySelector<HTMLElement>('.mast')
   const tech = document.getElementById('tech')
@@ -26,6 +27,7 @@ export function createSnapRangeCalculator() {
   if (
     !hero ||
     !projects ||
+    !projectsHeading ||
     !list ||
     !headerElement ||
     !tech ||
@@ -45,11 +47,16 @@ export function createSnapRangeCalculator() {
     const heading = sectionTop(projects)
     const stops = [readingRange(0, heroBottom), { start: heading, end: heading }]
     const gap = parseFloat(getComputedStyle(list).rowGap) || 0
-    const inset = headerElement.offsetHeight + 24
+    // The gap above the first card must fit behind the header at its own snap.
+    const headingGap = parseFloat(getComputedStyle(projectsHeading).marginBottom)
+    const cardGap = 24
+    const firstGap = Number.isFinite(headingGap) ? Math.min(headingGap, cardGap) : cardGap
+    const headerHeight = headerElement.offsetHeight
     // Measure in normal flow. Pinned cards and reveal transforms move their rectangles.
     let top = list.getBoundingClientRect().top + y
     for (const card of list.querySelectorAll<HTMLElement>('.project-card')) {
       const stickyTop = parseFloat(getComputedStyle(card).top) || 0
+      const inset = headerHeight + (card === list.firstElementChild ? firstGap : cardGap)
       const start = top - Math.max(inset, stickyTop)
       const bottom = top + card.offsetHeight
       stops.push(readingRange(start, bottom))

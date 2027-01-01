@@ -85,6 +85,18 @@ describe('home section snap', () => {
     }
   }
 
+  it('hides the heading at the first card without changing the later stack offsets', () => {
+    setupHero()
+    document.querySelector<HTMLElement>('.projects-heading')!.style.marginBottom = '10px'
+    document.querySelector<HTMLElement>('.project-card')!.style.top = '52px'
+    Object.defineProperty(window, 'scrollY', { value: 836 })
+    expect(wheel(100)).toBe(true)
+    expectSnap(1035 - 42 - 10)
+    Object.defineProperty(window, 'scrollY', { value: 983 })
+    expect(wheel(100)).toBe(true)
+    expectSnap(1525)
+  })
+
   it('snaps through projects to Tech in both directions, then releases the wheel', () => {
     setupHero()
     const stops = [0, 836, 969, 1525, 2001, 2679]

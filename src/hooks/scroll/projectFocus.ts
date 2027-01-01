@@ -1,8 +1,8 @@
-// Leave room for the sticky header and the visible edges of the card stack.
 export function ensureProjectTriggerVisible(trigger: HTMLElement | null, forceCenter = false) {
   if (!trigger) return
   const rect = trigger.getBoundingClientRect()
-  if (forceCenter || rect.top < 96 || rect.bottom > innerHeight - 12) {
+  const headerBottom = document.querySelector('.mast')?.getBoundingClientRect().bottom ?? 0
+  if (forceCenter || rect.top < headerBottom || rect.bottom > innerHeight) {
     trigger.scrollIntoView?.({ behavior: 'instant', block: 'center' })
   }
 }
